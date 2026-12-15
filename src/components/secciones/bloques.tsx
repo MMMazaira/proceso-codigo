@@ -1,0 +1,133 @@
+import { contactoDirecto, type Cierre, type Enlace as EnlaceT, type Oferta } from "@/content/site";
+import { Antetitulo, Boton, EnlaceFlecha, Lista, Precio, Seccion } from "./base";
+
+// Bloques de sección que se repiten entre páginas.
+
+// Cabecera de las páginas de servicio: antetítulo, H1, texto y botones (fondo claro, columna estrecha)
+export function CabeceraPagina({
+  antetitulo,
+  titulo,
+  texto,
+  botones,
+}: {
+  antetitulo: string;
+  titulo: string;
+  texto: string;
+  botones: (EnlaceT & { variante?: "principal" | "borde" })[];
+}) {
+  return (
+    <section aria-labelledby="titulo-pagina" className="bg-paper">
+      <div className="mx-auto flex max-w-[55rem] flex-col gap-5 px-4 py-14 sm:px-8 md:py-18">
+        <Antetitulo>{antetitulo}</Antetitulo>
+        <h1
+          id="titulo-pagina"
+          className="text-[clamp(2.3rem,6vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.02em] text-primary"
+        >
+          {titulo}
+        </h1>
+        <p className="text-lg leading-relaxed text-copy md:text-xl">{texto}</p>
+        {botones.length > 0 && (
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {botones.map((b) => (
+              <Boton key={b.href} href={b.href} variante={b.variante ?? "principal"}>
+                {b.label}
+              </Boton>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// Dos columnas: «antes» (gris, con aspas) y «después» (turquesa, con checks)
+export function Comparativa({
+  antes,
+  despues,
+  iconos = true,
+}: {
+  antes: { titulo: string; items: string[] };
+  despues: { titulo: string; items: string[] };
+  iconos?: boolean;
+}) {
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="flex flex-col gap-4.5 rounded-2xl border border-hairline bg-card p-6 sm:p-8">
+        <h3 className="text-[1.375rem] font-bold text-grey">{antes.titulo}</h3>
+        <Lista items={antes.items} icono={iconos ? "aspa" : "punto"} className="text-copy" />
+      </div>
+      <div className="flex flex-col gap-4.5 rounded-2xl border-2 border-accent bg-accent-soft p-6 sm:p-8">
+        <h3 className="text-[1.375rem] font-bold text-accent">{despues.titulo}</h3>
+        <Lista items={despues.items} icono={iconos ? "check" : "punto"} className="text-deep" />
+      </div>
+    </div>
+  );
+}
+
+// Tarjeta con precio: bonos, servicios de consultoría y talleres
+export function TarjetaOferta({
+  oferta,
+  fondo = "blanco",
+  fondoDestacado = "blanco",
+}: {
+  oferta: Oferta;
+  fondo?: "blanco" | "gris";
+  fondoDestacado?: "blanco" | "turquesa";
+}) {
+  const o = oferta;
+  const caja = o.destacado
+    ? `border-2 border-accent ${fondoDestacado === "turquesa" ? "bg-accent-soft" : "bg-bg"}`
+    : `border border-hairline ${fondo === "gris" ? "bg-card" : "bg-bg"}`;
+  return (
+    <div className={`flex flex-col gap-3.5 rounded-2xl p-6 sm:p-8 ${caja}`}>
+      {o.etiqueta && (
+        <p className="self-start rounded-full bg-accent px-2.5 py-1 text-[0.8125rem] font-semibold text-bg">{o.etiqueta}</p>
+      )}
+      {o.antetitulo && (
+        <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-accent">{o.antetitulo}</p>
+      )}
+      <h3 className="text-2xl font-bold text-primary">{o.titulo}</h3>
+      <Precio precio={o.precio} unidad={o.unidad} className={o.horas ? "text-4xl" : "text-[2rem]"} />
+      {o.horas && <p className="font-semibold text-accent">{o.horas}</p>}
+      <p className="leading-relaxed text-copy">{o.texto}</p>
+      {o.remate && <p className="text-[0.9375rem] font-semibold leading-normal text-deep">{o.remate}</p>}
+      {o.listas?.map((l) => (
+        <div key={l.titulo} className="flex flex-col gap-2">
+          <p className="text-[0.9375rem] font-bold text-primary">{l.titulo}</p>
+          <Lista items={l.items} icono="punto" className="text-[0.9375rem] text-copy" />
+        </div>
+      ))}
+      {o.nota && <p className="text-sm leading-normal text-grey">{o.nota}</p>}
+      {o.enlace && (
+        <p className="mt-auto pt-1">
+          <EnlaceFlecha href={o.enlace.href}>{o.enlace.label}</EnlaceFlecha>
+        </p>
+      )}
+    </div>
+  );
+}
+
+// Llamada final: título y texto a la izquierda; teléfono y correo a la derecha
+export function CierreContacto({ cierre }: { cierre: Cierre }) {
+  return (
+    <Seccion id="contacto" tono="marino" labelledBy="cierre-titulo">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 flex-col gap-3 lg:max-w-[42rem]">
+          {cierre.antetitulo && <Antetitulo tono="marino">{cierre.antetitulo}</Antetitulo>}
+          <h2 id="cierre-titulo" className="text-[clamp(1.8rem,4vw,2.375rem)] font-bold leading-[1.15]">
+            {cierre.titulo}
+          </h2>
+          <p className="text-lg leading-normal text-haze">{cierre.texto}</p>
+        </div>
+        <div className="flex flex-col gap-3 lg:w-80">
+          <Boton href={contactoDirecto.telefono.href} variante="turquesa">
+            {contactoDirecto.telefono.label}
+          </Boton>
+          <Boton href={contactoDirecto.email.href} variante="bordeClaro" className="break-all">
+            {contactoDirecto.email.label}
+          </Boton>
+        </div>
+      </div>
+    </Seccion>
+  );
+}

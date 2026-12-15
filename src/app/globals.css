@@ -15,8 +15,24 @@
   --color-blue: #0a6fb5;
   --color-slate: #3f4a55;
   --color-line: #d3dde5;
+  /* Diseño nuevo (maqueta 2026) */
+  --color-paper: #f3f7f9; /* fondo claro */
+  --color-ring: #d6eef0; /* aro de la foto */
+  --color-accent-soft: #eef8f9; /* tarjeta destacada */
+  --color-chip: #e6f4f5; /* etiquetas */
+  --color-primary-soft: #0d3a60; /* tarjetas oscuras */
+  --color-night: #051f36; /* pie */
+  --color-deep: #12263a; /* texto principal */
+  --color-copy: #33475b; /* texto de párrafos */
+  --color-grey: #5a6b7b; /* títulos apagados y unidades */
+  --color-cross: #8a97a5; /* aspas */
+  --color-card: #fafbfc; /* tarjeta gris */
+  --color-hairline: #e3e9ef; /* bordes */
+  --color-haze: #c9d9e6; /* texto sobre azul marino */
+  --color-number: #1a8f9b; /* números de pasos */
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
 }
 
 @layer base {
@@ -35,6 +51,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 

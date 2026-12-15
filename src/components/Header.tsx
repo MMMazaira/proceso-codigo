@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ctaDiagnostico, site } from "@/content/site";
+import { navCta, site } from "@/content/site";
+import MenuMovil from "./MenuMovil";
 import NavLinks from "./NavLinks";
 
 // Logotipo: símbolo + nombre. "light" usa el nombre en blanco para fondos oscuros.
@@ -29,33 +30,30 @@ export function Logo({ variant = "dark", className = "" }: { variant?: "dark" | 
 
 export default function Header() {
   return (
-    <header className="sticky top-[env(safe-area-inset-top,0px)] z-40 border-b border-line bg-bg/95 backdrop-blur">
+    <header className="sticky top-[env(safe-area-inset-top,0px)] z-40 border-b border-hairline bg-bg">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-bg focus:px-3 focus:py-2"
       >
         Saltar al contenido
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+      <div className="relative mx-auto flex h-[4.75rem] max-w-[75rem] items-center justify-between gap-6 px-4 sm:px-8">
         <Link href="/" aria-label={`${site.name}, inicio`} className="shrink-0">
           <Logo />
         </Link>
 
-        <nav aria-label="Principal" className="hidden xl:block">
+        <nav aria-label="Menú principal" className="hidden items-center gap-6 lg:flex">
           <NavLinks variant="desktop" />
+          <Link
+            href={navCta.href}
+            className="whitespace-nowrap rounded-lg bg-primary px-5 py-3 text-[0.9375rem] font-semibold text-bg hover:bg-primary-dark"
+          >
+            {navCta.label}
+          </Link>
         </nav>
 
-        <Link
-          href={ctaDiagnostico.href}
-          className="hidden whitespace-nowrap rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-bg hover:bg-accent-dark sm:inline-block"
-        >
-          {ctaDiagnostico.label}
-        </Link>
+        <MenuMovil />
       </div>
-
-      <nav aria-label="Secciones" className="border-t border-line xl:hidden">
-        <NavLinks variant="mobile" />
-      </nav>
     </header>
   );
 }

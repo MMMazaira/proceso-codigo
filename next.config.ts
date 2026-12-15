@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
       },
       // Silver Home se ha retirado: quien llegue a su antigua dirección va a la portada.
       { source: "/silver-home", destination: "/", permanent: true },
+      // Páginas de servicio sustituidas por las nuevas (permanent: true = 308)
+      { source: "/consultoria-lean-manufacturing", destination: "/consultoria", permanent: true },
+      { source: "/formacion-tecnica-empresas", destination: "/formacion", permanent: true },
     ];
   },
 };

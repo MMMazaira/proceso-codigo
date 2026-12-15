@@ -22,11 +22,15 @@ export type ServicePage = {
   // Opcionales: una lista de garantías y una línea de precio orientativo
   extra?: { heading: string; points: string[] };
   price?: string;
+  // Si la página se ha sustituido por otra, adónde redirige (308 en next.config.ts).
+  // Las redirigidas no se generan, no salen en el sitemap ni en los enlaces.
+  redirectTo?: string;
 };
 
-export const servicePages: ServicePage[] = [
+const allServicePages: ServicePage[] = [
   {
     slug: "consultoria-lean-manufacturing",
+    redirectTo: "/consultoria",
     pillar: "consultoria",
     linkLabel: "Consultoría Lean Manufacturing",
     title: "Produce más con el mismo equipo, ordenando antes de invertir",
@@ -273,6 +277,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "formacion-tecnica-empresas",
+    redirectTo: "/formacion",
     pillar: "formacion",
     linkLabel: "Formación técnica para empresas",
     title: "Formación técnica para empresas",
@@ -307,6 +312,9 @@ export const servicePages: ServicePage[] = [
     image: "images/formacion.jpg",
   },
 ];
+
+// Páginas de servicio publicadas (sin las redirigidas)
+export const servicePages = allServicePages.filter((p) => !p.redirectTo);
 
 export function servicePagesFor(pillar: ServicePage["pillar"]) {
   return servicePages.filter((p) => p.pillar === pillar);

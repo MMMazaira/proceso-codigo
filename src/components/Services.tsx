@@ -2,7 +2,7 @@ import Link from "next/link";
 import { services, solutions, type Package } from "@/content/site";
 import { servicePagesFor, type ServicePage } from "@/content/service-pages";
 import Backdrop from "./Backdrop";
-import { pillarTone } from "./HomeSummary";
+import { pillarTone } from "@/lib/pillar-tone";
 import PillarIcon from "./PillarIcon";
 
 function SolutionItem({ p }: { p: Package }) {

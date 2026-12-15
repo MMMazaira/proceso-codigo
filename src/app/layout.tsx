@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import CookieConsent from "@/components/CookieConsent";
 
-const archivo = Archivo({
+// Space Grotesk para títulos, Inter para el texto
+const inter = Inter({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-inter",
+  display: "swap",
+});
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -43,7 +49,7 @@ export default function RootLayout({
     // data-scroll-behavior: el desplazamiento suave solo se usa en los enlaces dentro de la página;
     // al cambiar de página, Next.js va arriba de golpe, sin "saltos".
     // suppressHydrationWarning: ignora los atributos que añaden extensiones del navegador.
-    <html lang="es" className={archivo.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-dvh">
         {children}
         <Analytics />

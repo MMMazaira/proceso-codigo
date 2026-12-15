@@ -32,7 +32,7 @@ export type BlogPost = {
 };
 
 const automatizaciones = { href: "/automatizaciones-empresas-barcelona", label: "Automatizaciones con IA" };
-const lean = { href: "/consultoria-lean-manufacturing", label: "Consultoría Lean Manufacturing" };
+const lean = { href: "/consultoria", label: "Consultoría de procesos y Lean" };
 
 export const blog = {
   title: "Blog: casos que resolvemos",

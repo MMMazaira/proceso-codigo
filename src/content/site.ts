@@ -30,33 +30,36 @@ export const site = {
 // Imágenes de fondo opcionales. Si el archivo existe en /public se usa;
 // si no, se muestra un fondo azul con trama técnica. Formato recomendado: JPG horizontal de 1920 px.
 export const images = {
-  hero: "images/portada.jpg",
   pageHeader: "images/cabecera.jpg",
 };
 
+// Menú principal (todas las páginas)
 export const nav = [
-  { href: "/automatizaciones-empresas-barcelona", label: "Automatizaciones" },
-  { href: "/servicios", label: "Servicios" },
-  { href: "/proyectos", label: "Proyectos" },
-  { href: "/equipo", label: "Sobre mí" },
-  { href: "/blog", label: "Blog" },
-  { href: "/herramientas/qr-resenas", label: "QR gratis" },
+  { href: "/consultoria", label: "Consultoría" },
+  { href: "/formacion", label: "Formación" },
+  { href: "/administracion", label: "Administración" },
+  { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/contacto", label: "Contacto" },
 ];
+export const navCta = { href: "/contacto", label: "Reunión gratis" };
+
+// Pie de página (Blog y QR salen del menú y van aquí)
+export const footer = {
+  lema: "Tú trabajas, tu negocio contesta",
+  zona: "Piera (Barcelona) · Anoia y Baix Llobregat",
+  enlaces: [
+    { href: "/blog", label: "Blog" },
+    { href: "/herramientas/qr-resenas", label: "QR de reseñas gratis" },
+    { href: "/equipo", label: "Sobre mí" },
+    { href: "/aviso-legal", label: "Aviso legal" },
+    { href: "/privacidad", label: "Privacidad" },
+  ],
+};
 
 // Acción principal de toda la web: pedir el diagnóstico gratuito
 export const diagnosticoTema = "Diagnóstico gratuito";
 export const ctaDiagnostico = { href: "/contacto?tema=diagnostico", label: "Diagnóstico gratuito" };
 
-export const hero = {
-  // Frase pequeña encima del título: a quién va dirigida la web
-  eyebrow: "Para talleres, instaladores y pymes del Anoia y el Baix Llobregat. Voy a verte en persona.",
-  titleLead: "Tu negocio contesta, presupuesta y cobra",
-  titleMain: "en la mitad de tiempo, mientras tú trabajas",
-  lead: "Creo webs y herramientas con inteligencia artificial para que respondas antes a tus clientes, envíes presupuestos el mismo día y cobres a tiempo.",
-  cta: { href: "#diagnostico", label: "Pedir diagnóstico gratuito" },
-  note: "Sin compromiso · Respuesta en 2 días laborables",
-};
 export type Pillar = {
   id: string;
   name: string;
@@ -127,8 +130,8 @@ export const services: {
       destacado: true,
       links: [
         {
-          href: "/consultoria-lean-manufacturing",
-          label: "Ver consultoría Lean",
+          href: "/consultoria",
+          label: "Ver consultoría",
         },
       ],
     },
@@ -169,7 +172,7 @@ export const services: {
       ],
       image: "images/formacion.jpg",
       imagePosition: "object-[50%_20%]",
-      links: [{ href: "/formacion-tecnica-empresas", label: "Ver formación" }],
+      links: [{ href: "/formacion", label: "Ver formación" }],
     },
   ],
   closing:
@@ -401,64 +404,531 @@ export const team = {
     "En los proyectos de Lean Manufacturing y formación técnica trabajo con un ingeniero de procesos colaborador, con más de 30 años de experiencia en automoción. Yo coordino el proyecto y soy tu persona de contacto en todo momento.",
 };
 
-// Portada
-export const home = {
-  serviciosTitulo: "Tres formas de ahorrar tiempo y dinero",
-  automatizacionesTitulo: "Lo que más tiempo te quita, automatizado",
-  automatizaciones: [
-    {
-      icono: "documento",
-      problema: "Tardas días en enviar un presupuesto y el cliente contrata a otro.",
-      solucion: "Dictas la visita en el móvil y la IA prepara el presupuesto en PDF con tus precios.",
-      ahorro: "3-5 h a la semana",
-    },
-    {
-      icono: "chat",
-      problema: "Mientras trabajas no puedes contestar llamadas ni WhatsApp.",
-      solucion: "Un asistente responde las dudas habituales, recoge los datos y apunta la cita en tu agenda.",
-      ahorro: "3-4 h a la semana",
-    },
-    {
-      icono: "euro",
-      problema: "Facturas tarde y pasas horas reclamando pagos.",
-      solucion: "La factura se prepara al terminar el trabajo y los recordatorios de pago salen solos.",
-      ahorro: "2-4 h al mes",
-    },
-  ],
-  pasosTitulo: "Cómo trabajo",
-  pasos: [
-    { titulo: "Diagnóstico gratuito", texto: "Voy a verte y miramos juntos qué tareas te quitan más tiempo y cuántas horas puedes ahorrar." },
-    { titulo: "Propuesta cerrada", texto: "Te doy una solución concreta, con plazo y precio por escrito." },
-    { titulo: "Puesta en marcha", texto: "La monto en una o dos semanas y la pruebo con tus datos reales." },
-    { titulo: "Seguimiento", texto: "Vigilo que todo funcione, lo ajusto y lo amplío cuando lo necesites." },
-  ],
-  garantias: [
-    "Funciona en la nube las 24 horas, sin instalar nada",
-    "Tus cuentas y tus datos siguen siendo tuyos",
-    "Cumplo el RGPD",
-    "Una sola persona de contacto",
-  ],
-  diagnostico: {
-    titulo: "Pide tu diagnóstico gratuito",
-    texto: "Cuéntame a qué se dedica tu negocio y qué tarea te gustaría no volver a hacer a mano. Te respondo en 2 días laborables.",
-    garantia: "Si no encuentro al menos 3 horas a la semana que ahorrarte, te lo digo y no te propongo nada.",
-    incluye: [
-      "Qué tareas y procesos se pueden simplificar o automatizar",
-      "Cuántas horas al mes podrías ahorrar",
-      "Una propuesta con plazo y precio, sin compromiso",
+// ─────────────────────────────────────────────────────────────────────────────
+// Páginas principales: portada, administración, consultoría y formación.
+// Los precios son números en euros, sin IVA.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type Enlace = { href: string; label: string };
+
+// Foto de Marianela (portada y «Quién hay detrás»)
+export const fotoMarianela = {
+  src: "/images/fotoportada.png",
+  alt: "Marianela Marín, administrativa externa de Armartech en Piera (Barcelona)",
+  width: 640,
+  height: 640,
+};
+
+// Llamada final con teléfono y correo (se repite en varias páginas)
+export type Cierre = { antetitulo?: string; titulo: string; texto: string };
+export const contactoDirecto = {
+  telefono: { href: "tel:+34656332568", label: "Llamar al 656 33 25 68" },
+  email: { href: "mailto:info@armartechweb.com", label: "info@armartechweb.com" },
+};
+const cierreHoras: Cierre = {
+  titulo: "¿Cuántas horas a la semana se te van en facturas y llamadas?",
+  texto: "Cuéntamelo en una primera reunión sin compromiso y te digo cuánto puedes ahorrar.",
+};
+
+// Tarjeta con precio (bonos, consultoría y talleres)
+export type Oferta = {
+  antetitulo?: string;
+  titulo: string;
+  precio: number;
+  unidad: string;
+  texto: string;
+  horas?: string;
+  destacado?: boolean;
+  etiqueta?: string;
+  remate?: string;
+  listas?: { titulo: string; items: string[] }[];
+  nota?: string;
+  enlace?: Enlace;
+};
+
+// ── /administracion ─────────────────────────────────────────────────────────
+export const administracion = {
+  seo: {
+    title: "Gestión administrativa por horas para pymes | Armartech",
+    description:
+      "Bonos de horas desde 180 €/mes: facturas, cobros, presupuestos, proveedores y la parte digital de tu negocio, sin contratar a nadie.",
+  },
+  hero: {
+    antetitulo: "Gestión administrativa y tecnológica",
+    titulo: "Delega la oficina, no el control.",
+    texto:
+      "Facturas, cobros, presupuestos, proveedores y la parte digital de tu negocio, por horas. Pagas solo lo que usas y cada mes recibes tus números.",
+    botones: [{ href: "/contacto", label: "Pide una reunión gratis" }] as Enlace[],
+  },
+  servicios: {
+    antetitulo: "Qué hago por ti",
+    titulo: "Administración y tecnología en una misma persona",
+    tarjetas: [
+      {
+        titulo: "Administración al día",
+        texto: "Las tareas que te quitan tiempo cada semana, hechas y ordenadas.",
+        items: [
+          "Facturación y control de cobros",
+          "Recordatorios a clientes que no pagan",
+          "Presupuestos el mismo día",
+          "Proveedores, pedidos y pagos",
+          "Documentación lista para tu gestoría",
+        ],
+      },
+      {
+        titulo: "Gestión tecnológica",
+        texto: "La parte digital de tu negocio, en manos de una desarrolladora.",
+        items: [
+          "Web actualizada: textos, precios y fotos",
+          "Correo, agenda y documentos en la nube",
+          "Automatizaciones con IA para lo que se repite",
+          "Programa de facturación y adaptación a Verifactu",
+          "Herramientas a medida cuando las necesites",
+        ],
+      },
     ],
   },
-  otrosTitulo: "También hago",
-  // Bloque de confianza: quién soy y qué dicen los clientes (reseñas reales de Google, copiadas tal cual)
+  ahorro: {
+    titulo: "Lo que ahorras al no contratar",
+    texto:
+      "En la mayoría de autónomos y pymes, la gestión administrativa y tecnológica no llena una jornada. Con un bono de horas pagas el trabajo hecho, no un puesto.",
+    antes: {
+      titulo: "Contratar a alguien",
+      items: [
+        "Nómina y Seguridad Social cada mes, haya trabajo o no",
+        "Vacaciones, bajas y sustituciones",
+        "Selección, contrato y formación",
+        "Ordenador, programas y puesto de trabajo",
+        "Y la web, el correo y las herramientas siguen sin dueño",
+      ],
+    },
+    despues: {
+      titulo: "Armartech por horas",
+      items: [
+        "Solo pagas las horas que usas, con una factura al mes",
+        "Sin contrato laboral ni costes sociales",
+        "Experiencia en contabilidad desde el primer día",
+        "Uso mis propias herramientas",
+        "Administración y tecnología en una misma persona",
+      ],
+    },
+  },
+  bonos: {
+    titulo: "Bonos de horas al mes",
+    texto:
+      "Eliges las horas, y si un mes necesitas más, las añadimos. Las horas se reparten entre administración y tecnología como te convenga.",
+    lista: [
+      {
+        titulo: "Básico",
+        precio: 180,
+        unidad: "/mes",
+        horas: "5 horas al mes",
+        texto: "Para autónomos: facturas, cobros y la web al día.",
+      },
+      {
+        titulo: "Negocio",
+        precio: 350,
+        unidad: "/mes",
+        horas: "10 horas al mes",
+        texto: "Para pequeñas empresas con proveedores y clientes fijos.",
+        destacado: true,
+        etiqueta: "El más elegido",
+      },
+      {
+        titulo: "Empresa",
+        precio: 650,
+        unidad: "/mes",
+        horas: "20 horas al mes",
+        texto:
+          "Para medianas empresas: administración completa, automatizaciones y panel de rentabilidad mensual (margen real, cobros y previsión de caja).",
+      },
+    ] as Oferta[],
+    precioHora: 35,
+    notaHoras: "Horas sueltas:",
+  },
+  cierre: cierreHoras,
+};
+
+// ── /consultoria ────────────────────────────────────────────────────────────
+export const consultoria = {
+  seo: {
+    title: "Consultoría de procesos para pymes | Armartech",
+    description:
+      "Mini-auditoría, optimización de procesos y Lean en planta para pymes del Anoia y el Baix Llobregat. Precio cerrado.",
+  },
+  hero: {
+    antetitulo: "Consultoría",
+    titulo: "Que tu negocio funcione aunque no estés encima de todo.",
+    texto:
+      "Si todo pasa por ti, cada día que faltas se nota. Ordeno cómo se trabaja en tu empresa para que puedas delegar con tranquilidad y tu equipo sepa resolver solo. Voy a tu negocio en el Anoia y el Baix Llobregat, porque hay cosas que solo se ven en persona.",
+    botones: [{ href: "/contacto", label: "Pide una reunión gratis" }] as Enlace[],
+  },
+  servicios: {
+    antetitulo: "Servicios de consultoría",
+    titulo: "Elige por dónde empezar",
+    texto:
+      "Proyectos a precio cerrado para ordenar la oficina, el equipo y las herramientas. Trabajo con el método Lean: quitar lo que no aporta antes de invertir en nada nuevo.",
+    lista: [
+      {
+        antetitulo: "Primer paso",
+        titulo: "Mini-auditoría de procesos",
+        precio: 290,
+        unidad: "pago único",
+        texto:
+          "Reviso contigo un proceso clave (facturar, presupuestar, cobrar, comprar…) y te entrego por escrito las mejoras prioritarias para aplicar ya.",
+        remate: "Si después contratas la optimización completa, partimos de aquí.",
+      },
+      {
+        antetitulo: "Proyecto",
+        titulo: "Optimización de procesos",
+        precio: 950,
+        unidad: "pago único",
+        destacado: true,
+        texto: "De «cada uno lo hace a su manera» a una forma de trabajar escrita, que todo el equipo entiende y sigue.",
+        listas: [
+          {
+            titulo: "Es para ti si…",
+            items: [
+              "Todo pasa por una o dos personas",
+              "Hay esperas, paradas o tareas que se repiten o se pierden",
+              "Tienes varias herramientas y ninguna habla con las demás",
+            ],
+          },
+          {
+            titulo: "Qué obtienes",
+            items: [
+              "Un mapa de cómo trabajáis hoy",
+              "Dónde se pierde tiempo y dinero, y por qué",
+              "Los procesos escritos y un plan de mejoras con responsables y plazos",
+              "Qué conviene automatizar, y con qué herramienta",
+            ],
+          },
+        ],
+        enlace: { href: "/contacto", label: "Pedir propuesta" },
+      },
+      {
+        antetitulo: "Plan anual",
+        titulo: "Plan formativo del equipo",
+        precio: 290,
+        unidad: "/año",
+        texto: "Tu equipo aprende lo que de verdad necesita, con un plan y aprovechando el crédito FUNDAE.",
+        listas: [
+          {
+            titulo: "Es para ti si…",
+            items: [
+              "Tu equipo necesita ponerse al día en IA, herramientas digitales o Lean",
+              "Formas a la gente «cuando se puede», sin un plan",
+              "Tienes crédito FUNDAE que no llegas a usar",
+            ],
+          },
+          {
+            titulo: "Qué obtienes",
+            items: [
+              "Diagnóstico de lo que necesita cada puesto",
+              "Calendario anual de formación",
+              "Orientación para usar tu crédito FUNDAE",
+            ],
+          },
+        ],
+        nota: "Los cursos y talleres a medida se presupuestan aparte.",
+        enlace: { href: "/formacion#plan", label: "Ver formación" },
+      },
+    ] as Oferta[],
+    lean: {
+      antetitulo: "Para talleres y plantas",
+      titulo: "Lean Manufacturing en producción",
+      texto:
+        "Paradas, tiempos de cambio, orden del puesto (5S) y desperdicios en planta. Junto a un ingeniero de procesos colaborador, con experiencia en automoción.",
+      boton: { href: "/contacto", label: "Pedir presupuesto" },
+    },
+  },
+  cierre: cierreHoras,
+};
+
+// ── /formacion ──────────────────────────────────────────────────────────────
+// Recursos gratuitos: pon show: true y la url cuando estén listos.
+// Si ninguno es visible, se ocultan la sección y el botón «Ver recursos gratuitos».
+export type Recurso = { show: boolean; url: string; tipo: string; titulo: string; texto: string; accion: string };
+
+export const formacion = {
+  seo: {
+    title: "Formación para empresas en el Anoia y Baix Llobregat | Armartech",
+    description:
+      "Talleres de IA y Lean en tu empresa, plan formativo anual y orientación FUNDAE para pymes del Anoia y el Baix Llobregat.",
+  },
+  hero: {
+    antetitulo: "Formación para empresas",
+    titulo: "Tu equipo, al día con la IA y con sus procesos.",
+    texto:
+      "Talleres prácticos en tu empresa, con tus herramientas y tus casos reales. Para que el equipo resuelva sin tener que preguntarte cada cosa. En el Anoia y el Baix Llobregat, o en remoto.",
+    boton: { href: "/contacto", label: "Pide tu taller" },
+    botonRecursos: { href: "#recursos", label: "Ver recursos gratuitos" },
+  },
+  talleres: {
+    antetitulo: "Talleres en tu empresa",
+    titulo: "Tres horas que se notan al día siguiente",
+    texto: "Presenciales o en remoto, hasta 10 personas, con ejercicios sobre el trabajo real de tu equipo.",
+    lista: [
+      {
+        antetitulo: "Taller · 3 horas",
+        titulo: "Automatiza tu pyme con IA",
+        precio: 390,
+        unidad: "por taller",
+        texto:
+          "Tu equipo usa la IA en las tareas de cada día con seguridad y criterio, y deja de perder tiempo en lo repetitivo.",
+        listas: [
+          {
+            titulo: "Qué aprenderéis",
+            items: [
+              "Correos, presupuestos y resúmenes con IA, revisados con criterio",
+              "Qué datos no se comparten y quién revisa el resultado",
+              "Una primera automatización montada en el taller",
+            ],
+          },
+        ],
+      },
+      {
+        antetitulo: "Taller · 3 horas",
+        titulo: "Lean en la oficina y el taller",
+        precio: 390,
+        unidad: "por taller",
+        texto: "Aprende a ver dónde se pierde el tiempo y a quitarlo paso a paso, sin invertir en nada nuevo.",
+        listas: [
+          {
+            titulo: "Qué aprenderéis",
+            items: [
+              "Detectar esperas, tareas duplicadas y desperdicios",
+              "Ordenar el puesto de trabajo con el método 5S",
+              "Escribir un proceso en una página para que cualquiera lo siga",
+            ],
+          },
+        ],
+        nota: "Con un ingeniero de procesos colaborador, con experiencia en automoción.",
+      },
+    ] as Oferta[],
+  },
+  plan: {
+    antetitulo: "Plan anual",
+    titulo: "Plan formativo del equipo",
+    texto:
+      "Diagnóstico de lo que necesita cada puesto, calendario anual de formación y orientación para usar tu crédito FUNDAE. Los talleres se pueden incluir en el plan.",
+    precio: 290,
+    unidad: "/año",
+    boton: { href: "/contacto", label: "Quiero mi plan" },
+  },
+  recursos: {
+    antetitulo: "Recursos gratuitos",
+    titulo: "Empieza hoy, sin compromiso",
+    texto: "Tres herramientas para ver dónde está tu empresa. Te enviamos el resultado por correo.",
+    lista: [
+      {
+        show: false,
+        url: "",
+        tipo: "Calculadora",
+        titulo: "¿Cuánto te cuestan los cobros atrasados?",
+        texto: "Pon tus facturas pendientes y descubre cuánto dinero tienes parado cada mes.",
+        accion: "Calcular ahora",
+      },
+      {
+        show: false,
+        url: "",
+        tipo: "Test",
+        titulo: "Autodiagnóstico Lean",
+        texto: "Diez preguntas sobre cómo trabajáis y te decimos por dónde empezar a mejorar.",
+        accion: "Hacer el test",
+      },
+      {
+        show: false,
+        url: "",
+        tipo: "Plantilla",
+        titulo: "Normas de uso de la IA en tu equipo",
+        texto: "Qué datos no se comparten, qué herramientas usar y quién revisa. Lista para adaptar.",
+        accion: "Descargar",
+      },
+    ] as Recurso[],
+  },
+  extra: [
+    {
+      titulo: "Formación a medida",
+      texto:
+        "¿Necesitas otro tema o un curso más largo? Cuéntanos qué necesita tu equipo y te preparamos una propuesta.",
+    },
+    {
+      titulo: "Experiencia",
+      texto: "Formación técnica impartida en universidades, escuelas de negocio y empresas del sector. Precios sin IVA.",
+    },
+  ],
+  cierre: {
+    titulo: "¿Qué le cuesta más a tu equipo ahora mismo?",
+    texto: "Te propongo el taller que encaja, sin compromiso.",
+  } as Cierre,
+};
+
+// Recursos que se muestran (los que tienen show: true y una url)
+export const recursosVisibles = formacion.recursos.lista.filter((r) => r.show && r.url);
+
+// ── / (portada) ─────────────────────────────────────────────────────────────
+const desde = (lista: { precio: number }[]) => Math.min(...lista.map((x) => x.precio));
+
+export const home = {
+  seo: {
+    title: "Administrativa externa en el Anoia y Baix Llobregat | Armartech",
+    description:
+      "Administrativa externa por horas para autónomos y pymes del Anoia y el Baix Llobregat: facturas, cobros y tecnología al día. Primera reunión gratis.",
+  },
+  hero: {
+    antetitulo: "Gestión administrativa y tecnológica por horas",
+    titulo: "Tu oficina al día, sin ampliar plantilla.",
+    texto:
+      "Para autónomos, pequeñas y medianas empresas del Anoia y el Baix Llobregat, de cualquier sector. Llevo tus facturas, cobros, presupuestos y proveedores, y me ocupo de la parte tecnológica de tu negocio. Pagas solo las horas que necesitas: sin nóminas, sin Seguridad Social y sin contrato laboral.",
+    botonPrincipal: { href: "/contacto", label: "Pide una primera reunión gratis" },
+    botonSecundario: { href: "#servicios", label: "Ver servicios" },
+    ventajas: ["Voy a tu negocio o trabajo en remoto", "Factura mensual, gasto deducible", "Sin permanencia"],
+    tarjeta: {
+      nombre: "Marianela Marín",
+      texto: "Licenciada en Contabilidad y Finanzas. Desarrolladora web y de automatizaciones.",
+    },
+  },
+  antes: {
+    titulo: "De ir siempre con prisas a tener la oficina bajo control",
+    hoy: {
+      titulo: "Hoy",
+      items: [
+        "Persigues facturas que tendrías que haber cobrado hace semanas",
+        "Los presupuestos salen tarde y algún cliente se va",
+        "Si un día faltas, todo se para",
+        "La web y el correo se quedan sin atender",
+        "Te enteras de cómo va el negocio cuando ya es tarde",
+      ],
+    },
+    con: {
+      titulo: "Con Armartech",
+      items: [
+        "Cada factura con seguimiento hasta que se cobra",
+        "Presupuestos enviados el mismo día",
+        "Cada tarea está escrita y el equipo sabe hacerla",
+        "La web, el correo y las herramientas, al día",
+        "Cada mes ves qué ganas y qué te cuesta",
+      ],
+    },
+    remate:
+      "Piensa en un lunes cualquiera: abres el correo, los cobros de la semana están controlados, la gestoría ya tiene lo que necesita y sabes cómo cerró el mes. Para eso trabajo: para que tu negocio funcione mejor y lo puedas comprobar con números.",
+  },
+  servicios: {
+    antetitulo: "Servicios",
+    titulo: "Elige cómo quieres que te ayude",
+    // El precio «desde» se calcula a partir de los precios de cada página
+    tarjetas: [
+      {
+        titulo: "Gestión administrativa y tecnológica",
+        texto:
+          "Delega facturas, cobros, presupuestos y la parte digital de tu negocio, por horas y sin contratar a nadie.",
+        desde: desde(administracion.bonos.lista),
+        unidad: "/mes",
+        enlace: { href: "/administracion", label: "Ver bonos de horas" },
+      },
+      {
+        titulo: "Consultoría de procesos",
+        texto:
+          "Para cuando todo pasa por ti. Ordeno cómo se trabaja en tu empresa para que avance sin que tengas que estar encima de todo.",
+        desde: desde(consultoria.servicios.lista),
+        unidad: "",
+        enlace: { href: "/consultoria", label: "Ver consultoría" },
+      },
+      {
+        titulo: "Formación",
+        texto: "Para que tu equipo resuelva por su cuenta: talleres de IA y Lean en tu empresa y plan formativo anual.",
+        desde: Math.min(formacion.plan.precio, desde(formacion.talleres.lista)),
+        unidad: "",
+        enlace: { href: "/formacion", label: "Ver formación" },
+      },
+    ],
+  },
+  guia: {
+    antetitulo: "Guía rápida",
+    titulo: "¿Qué necesitas?",
+    texto:
+      "¿Te suena alguna de estas frases? Al lado tienes el servicio pensado para ella. Puedes combinar los que quieras.",
+    frases: [
+      { frase: "Las facturas, los pagos y los cobros se me acumulan.", servicio: "Bono de horas Básico o Negocio", href: "/administracion#bonos" },
+      { frase: "Quiero saber de verdad si gano dinero y en qué se me va.", servicio: "Bono Empresa, con panel de rentabilidad", href: "/administracion#bonos" },
+      { frase: "Mi web está desactualizada y el correo es un caos.", servicio: "Gestión tecnológica", href: "/administracion#servicios" },
+      { frase: "Hago lo mismo a mano cada semana.", servicio: "Automatizaciones con IA", href: "/administracion#servicios" },
+      { frase: "Todo pasa por mí y nada está escrito.", servicio: "Optimización de procesos", href: "/consultoria#servicios" },
+      { frase: "Antes de nada, quiero probar con algo pequeño.", servicio: "Mini-auditoría de procesos", href: "/consultoria#servicios" },
+      { frase: "Mi equipo necesita formarse y no aprovecho el crédito FUNDAE.", servicio: "Plan formativo del equipo", href: "/formacion#plan" },
+      { frase: "Quiero que mi equipo use la IA sin riesgos.", servicio: "Taller Automatiza tu pyme con IA", href: "/formacion#talleres" },
+      { frase: "Necesito algo que no está en esta lista.", servicio: "Hablemos y te preparo una propuesta", href: "/contacto" },
+    ],
+  },
+  como: {
+    antetitulo: "Cómo trabajo",
+    titulo: "De la primera reunión a una oficina que funciona",
+    pasos: [
+      { titulo: "Reunión gratis", texto: "En tu negocio o por videollamada, 30 minutos para entender qué te está frenando." },
+      { titulo: "Propuesta cerrada", texto: "Te propongo solo lo que necesitas, por escrito y con precio cerrado." },
+      { titulo: "Puesta en marcha", texto: "Dejo los procesos funcionando con tus herramientas, en tu sede o en remoto." },
+      { titulo: "Decides con datos", texto: "Cada mes recibes tus números y un resumen de lo hecho, y automatizo lo que se repite." },
+    ],
+  },
+  persona: {
+    antetitulo: "En tu negocio",
+    titulo: "En persona cuando importa, en remoto cuando suma",
+    texto:
+      "Voy a ver a cada cliente a su negocio en el Anoia y el Baix Llobregat, y el día a día lo llevamos en remoto con tus herramientas.",
+    tarjetas: [
+      { titulo: "Sabes quién lleva tu oficina", texto: "Delegar es más fácil cuando conoces a la persona que se ocupa de tus números." },
+      { titulo: "Veo cómo se trabaja de verdad", texto: "El espacio, el recorrido de cada papel y cómo se coordina el equipo." },
+      { titulo: "Detecto lo que no sale en pantalla", texto: "Atascos y necesidades que en remoto pasan desapercibidos." },
+    ],
+  },
+  equipo: {
+    antetitulo: "Todo coordinado",
+    titulo: "Administración, tecnología y procesos, en las mismas manos",
+    texto:
+      "Llevo yo la administración y la tecnología, y cuando hace falta algo más cuento con profesionales de confianza. Tú tienes un solo contacto.",
+    tarjetas: [
+      { titulo: "Administración", texto: "Facturas, cobros, presupuestos, proveedores y documentación para la gestoría.", quien: "Yo misma" },
+      {
+        titulo: "Tecnología y automatización",
+        texto: "Web, correo, programa de facturación, automatizaciones con IA y herramientas a medida.",
+        quien: "Yo misma, como desarrolladora",
+      },
+      { titulo: "Procesos Lean", texto: "Análisis de taller o planta, tiempos, desperdicios y mejora continua.", quien: "Ingeniero de procesos colaborador" },
+      {
+        titulo: "Tu gestoría",
+        texto: "Impuestos, contabilidad oficial y nóminas siguen con ella. Me coordino para que reciba todo a tiempo.",
+        quien: "En coordinación",
+      },
+    ],
+  },
+  quien: {
+    titulo: "Quién hay detrás",
+    cita: "«Quiero que tu oficina funcione aunque yo no esté.»",
+    parrafos: [
+      "Mi objetivo es dejar tus procesos tan ordenados y automatizados que cada mes necesites menos horas mías.",
+      "Soy Marianela Marín. Tengo diez años de experiencia en contabilidad y costes de producción, y hoy desarrollo webs y automatizaciones con IA. Trabajo como administrativa externa para pymes y autónomos del Anoia y el Baix Llobregat: con orden, confidencialidad y tus números siempre a la vista.",
+    ],
+    enlace: { href: "/equipo", label: "Conóceme" },
+  },
+  cierre: {
+    antetitulo: "Tu primer paso",
+    titulo: "Una reunión gratis para ver por dónde empezar",
+    texto: "30 minutos en tu negocio o por videollamada. Sales con una recomendación clara y sin compromiso de continuar.",
+  } as Cierre,
+
+  // Bloques retirados de la portada. Cambia show a true para volver a mostrarlos (antes del cierre).
   sobreMi: {
+    show: false,
     titulo: "Soy Marianela",
     texto:
       "Desarrolladora de aplicaciones web y, antes, diez años en contabilidad y costes de producción. Por eso no solo te digo cuántas horas pierdes: también cuánto dinero. Vivo en Piera y voy a verte a tu negocio.",
     enlace: { href: "/equipo", label: "Más sobre mí" },
   },
+  // Reseñas reales de Google, copiadas tal cual. Ocultas mientras el Perfil de Empresa esté suspendido.
   resenas: {
+    show: false,
     titulo: "Lo que dicen en Google",
-    // Enlace a la ficha de Google de Armartech
     enlace: "https://g.page/r/CYcjGJ2WY30PEBM",
     citas: [
       {
@@ -468,7 +938,22 @@ export const home = {
       },
     ],
   },
+  diagnostico: {
+    show: false,
+    titulo: "Pide tu diagnóstico gratuito",
+    texto:
+      "Cuéntame a qué se dedica tu negocio y qué tarea te gustaría no volver a hacer a mano. Te respondo en 2 días laborables.",
+    garantia: "Si no encuentro al menos 3 horas a la semana que ahorrarte, te lo digo y no te propongo nada.",
+    incluye: [
+      "Qué tareas y procesos se pueden simplificar o automatizar",
+      "Cuántas horas al mes podrías ahorrar",
+      "Una propuesta con plazo y precio, sin compromiso",
+    ],
+  },
 };
+
+// Nota común de precios
+export const notaIva = "Precios sin IVA.";
 
 export const contact = {
   heading: "Contacto",
