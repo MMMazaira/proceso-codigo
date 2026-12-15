@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import { Encabezado, Lista, Seccion, euros } from "@/components/secciones/base";
-import { CabeceraPagina, CierreContacto, Comparativa, TarjetaOferta } from "@/components/secciones/bloques";
+import {
+  CabeceraPagina,
+  CierreContacto,
+  Comparativa,
+  Pasos,
+  PreguntasFrecuentes,
+  TarjetaOferta,
+  faqJsonLd,
+} from "@/components/secciones/bloques";
 import { administracion as a, notaIva } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -13,7 +21,13 @@ export const metadata: Metadata = {
 export default function AdministracionPage() {
   return (
     <PageShell>
-      <CabeceraPagina antetitulo={a.hero.antetitulo} titulo={a.hero.titulo} texto={a.hero.texto} botones={a.hero.botones} />
+      <CabeceraPagina
+        antetitulo={a.hero.antetitulo}
+        titulo={a.hero.titulo}
+        tituloDestacado={a.hero.tituloDestacado}
+        texto={a.hero.texto}
+        botones={a.hero.botones}
+      />
 
       <Seccion id="servicios" tono="marino" labelledBy="servicios-titulo" className="flex flex-col gap-10">
         <Encabezado id="servicios-titulo" antetitulo={a.servicios.antetitulo} titulo={a.servicios.titulo} tono="marino" />
@@ -40,6 +54,7 @@ export default function AdministracionPage() {
             <TarjetaOferta key={b.titulo} oferta={b} />
           ))}
         </div>
+        <p className="-mt-4 max-w-[54rem] text-sm leading-normal text-grey">{a.bonos.nota}</p>
         <p className="text-[0.9375rem] text-copy">
           {a.bonos.precioHora !== null && (
             <>
@@ -50,7 +65,27 @@ export default function AdministracionPage() {
         </p>
       </Seccion>
 
+      {/* Lo que llevo yo y lo que sigue con la gestoría */}
+      <Seccion id="gestoria" labelledBy="gestoria-titulo" className="flex flex-col gap-10">
+        <Encabezado id="gestoria-titulo" titulo={a.gestoria.titulo} texto={a.gestoria.texto} />
+        <Comparativa antes={a.gestoria.antes} despues={a.gestoria.despues} iconos={false} />
+      </Seccion>
+
+      <Seccion id="empezar" tono="claro" labelledBy="empezar-titulo" className="flex flex-col gap-10">
+        <Encabezado id="empezar-titulo" titulo={a.empezar.titulo} />
+        <Pasos pasos={a.empezar.pasos} />
+      </Seccion>
+
+      <Seccion id="preguntas" labelledBy="preguntas-titulo" className="flex flex-col gap-10">
+        <Encabezado id="preguntas-titulo" titulo={a.preguntas.titulo} />
+        <PreguntasFrecuentes preguntas={a.preguntas.lista} />
+      </Seccion>
+
       <CierreContacto cierre={a.cierre} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(a.preguntas.lista)) }}
+      />
     </PageShell>
   );
 }

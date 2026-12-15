@@ -5,17 +5,18 @@ import { contact } from "@/content/site";
 
 export const metadata: Metadata = { title: "Contacto", description: contact.body };
 
-// ?tema=diagnostico deja preseleccionado el diagnóstico gratuito en el formulario
+// ?tema=… deja preseleccionado el tema correspondiente (contact.temasPorEnlace en site.ts)
 export default async function ContactoPage({
   searchParams,
 }: {
   searchParams: Promise<{ tema?: string }>;
 }) {
   const { tema } = await searchParams;
+  const defaultTopic = (tema && Object.hasOwn(contact.temasPorEnlace, tema) && contact.temasPorEnlace[tema]) || "";
   return (
     <PageShell>
       <PageIntro title={contact.heading} intro={contact.body} />
-      <Contact diagnostico={tema === "diagnostico"} />
+      <Contact defaultTopic={defaultTopic} />
     </PageShell>
   );
 }

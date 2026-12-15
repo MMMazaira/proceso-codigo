@@ -299,7 +299,7 @@ const allServicePages: ServicePage[] = [
       "Analizamos las necesidades del equipo",
       "Adaptamos el programa a tus instalaciones",
       "Impartimos la formación, en tu empresa o en un centro",
-      "Evaluamos y entregamos certificado de asistencia",
+      "Comprobamos lo aprendido y resolvemos dudas",
     ],
     faqs: [
       { q: "¿Es bonificable?", a: "Puede serlo con el crédito de formación de la empresa (FUNDAE). Te ayudamos a comprobarlo." },

@@ -6,7 +6,8 @@ import ContactForm from "../ContactForm";
 import { IconoCheck } from "../secciones/base";
 
 // Bloques que estaban en la portada anterior. Ahora están ocultos:
-// se muestran solo si en site.ts pones home.sobreMi.show, home.resenas.show o home.diagnostico.show a true.
+// se muestran solo si en site.ts pones home.sobreMi.show, home.resenas.show, home.clientes.show
+// o home.diagnostico.show a true.
 
 export function SobreMi() {
   const s = home.sobreMi;
@@ -62,6 +63,35 @@ export function Resenas() {
         >
           Ver todas las reseñas en Google →
         </a>
+      </div>
+    </section>
+  );
+}
+
+// Reseñas de clientes reales (home.clientes). Solo aparece con show: true y al menos una reseña.
+export function ResenasClientes() {
+  const c = home.clientes;
+  if (c.lista.length === 0) return null;
+  return (
+    <section aria-labelledby="clientes-title" className="bg-bg">
+      <div className="mx-auto flex max-w-[75rem] flex-col gap-10 px-4 py-16 sm:px-8 md:py-22">
+        <h2 id="clientes-title" className="text-[clamp(1.9rem,4vw,2.5rem)] font-bold leading-[1.15] text-primary">
+          {c.titulo}
+        </h2>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {c.lista.map((r) => (
+            <li key={`${r.nombre}-${r.negocio}`}>
+              <figure className="flex h-full flex-col gap-4 rounded-2xl border border-hairline bg-card p-6 sm:p-8">
+                <blockquote className="text-lg leading-relaxed text-deep">«{r.texto}»</blockquote>
+                <figcaption className="mt-auto text-[0.9375rem] text-copy">
+                  <span className="font-semibold text-primary">{r.nombre}</span>
+                  <br />
+                  {r.negocio} · {r.localidad}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

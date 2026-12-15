@@ -1,7 +1,8 @@
 import { contact, diagnosticoTema, site } from "@/content/site";
 import ContactForm from "./ContactForm";
 
-export default function Contact({ diagnostico = false }: { diagnostico?: boolean }) {
+export default function Contact({ defaultTopic = "" }: { defaultTopic?: string }) {
+  const diagnostico = defaultTopic === diagnosticoTema;
   return (
     <section className="bg-surface">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
@@ -37,7 +38,7 @@ export default function Contact({ diagnostico = false }: { diagnostico?: boolean
         <div className="rounded-lg border border-line bg-bg p-6 sm:p-8">
           <ContactForm
             topics={contact.topics}
-            defaultTopic={diagnostico ? diagnosticoTema : ""}
+            defaultTopic={defaultTopic}
             submitLabel={diagnostico ? "Pedir diagnóstico gratuito" : "Enviar mensaje"}
           />
         </div>

@@ -1,5 +1,5 @@
-import { contactoDirecto, type Cierre, type Enlace as EnlaceT, type Oferta } from "@/content/site";
-import { Antetitulo, Boton, EnlaceFlecha, Lista, Precio, Seccion } from "./base";
+import { contactoDirecto, type Cierre, type Enlace as EnlaceT, type Oferta, type Paso, type Pregunta } from "@/content/site";
+import { Antetitulo, Boton, EnlaceFlecha, Lista, Precio, Seccion, TituloDosPartes } from "./base";
 
 // Bloques de sección que se repiten entre páginas.
 
@@ -7,11 +7,13 @@ import { Antetitulo, Boton, EnlaceFlecha, Lista, Precio, Seccion } from "./base"
 export function CabeceraPagina({
   antetitulo,
   titulo,
+  tituloDestacado,
   texto,
   botones,
 }: {
   antetitulo: string;
   titulo: string;
+  tituloDestacado?: string;
   texto: string;
   botones: (EnlaceT & { variante?: "principal" | "borde" })[];
 }) {
@@ -23,7 +25,7 @@ export function CabeceraPagina({
           id="titulo-pagina"
           className="text-[clamp(2.3rem,6vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.02em] text-primary"
         >
-          {titulo}
+          <TituloDosPartes titulo={titulo} destacado={tituloDestacado} />
         </h1>
         <p className="text-lg leading-relaxed text-copy md:text-xl">{texto}</p>
         {botones.length > 0 && (
@@ -130,4 +132,49 @@ export function CierreContacto({ cierre }: { cierre: Cierre }) {
       </div>
     </Seccion>
   );
+}
+
+// Pasos numerados (01, 02…) en columnas; en móvil, uno debajo de otro
+export function Pasos({ pasos }: { pasos: Paso[] }) {
+  const columnas = pasos.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4";
+  return (
+    <ol className={`grid gap-8 ${columnas}`}>
+      {pasos.map((p, i) => (
+        <li key={p.titulo} className="flex flex-col gap-2.5">
+          <span aria-hidden="true" className="font-display text-[2rem] font-bold text-number">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 className="text-xl font-bold text-primary">{p.titulo}</h3>
+          <p className="leading-relaxed text-copy">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Preguntas frecuentes en lista de definiciones
+export function PreguntasFrecuentes({ preguntas }: { preguntas: Pregunta[] }) {
+  return (
+    <dl className="grid gap-5 md:grid-cols-2">
+      {preguntas.map((p) => (
+        <div key={p.pregunta} className="flex flex-col gap-2 rounded-2xl border border-hairline bg-bg p-6 sm:p-7">
+          <dt className="font-display text-[1.1875rem] font-bold text-primary">{p.pregunta}</dt>
+          <dd className="leading-relaxed text-copy">{p.respuesta}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// Datos estructurados FAQPage para las preguntas frecuentes
+export function faqJsonLd(preguntas: Pregunta[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: preguntas.map((p) => ({
+      "@type": "Question",
+      name: p.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+    })),
+  };
 }

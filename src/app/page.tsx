@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import { Antetitulo, Boton, Encabezado, EnlaceFlecha, FotoAro, IconoCheck, Seccion, euros } from "@/components/secciones/base";
-import { CierreContacto, Comparativa } from "@/components/secciones/bloques";
-import { Diagnostico, Resenas, SobreMi } from "@/components/home/Retirados";
+import CalculadoraCostes from "@/components/CalculadoraCostes";
+import {
+  Antetitulo,
+  Boton,
+  Encabezado,
+  EnlaceFlecha,
+  FotoAro,
+  IconoCheck,
+  Seccion,
+  TituloDosPartes,
+  euros,
+} from "@/components/secciones/base";
+import { CierreContacto, Comparativa, Pasos } from "@/components/secciones/bloques";
+import { Diagnostico, Resenas, ResenasClientes, SobreMi } from "@/components/home/Retirados";
 import { home, notaIva, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -40,7 +51,8 @@ const jsonLd = {
 };
 
 export default function Home() {
-  const { hero, antes, servicios, guia, como, persona, equipo, quien } = home;
+  const { hero, antes, calculadora, servicios, guia, como, persona, equipo, quien } = home;
+  const { antetitulo: calcAntetitulo, titulo: calcTitulo, texto: calcTexto, ...calcDatos } = calculadora;
   return (
     <PageShell>
       {/* Hero: texto a la izquierda, foto a la derecha (debajo en móvil) */}
@@ -52,7 +64,7 @@ export default function Home() {
               id="titulo-pagina"
               className="text-[clamp(2.4rem,6.5vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.02em] text-primary"
             >
-              {hero.titulo}
+              <TituloDosPartes titulo={hero.titulo} destacado={hero.tituloDestacado} />
             </h1>
             <p className="max-w-[35rem] text-lg leading-relaxed text-copy md:text-xl">{hero.texto}</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -84,7 +96,12 @@ export default function Home() {
       <Seccion id="antes" labelledBy="antes-titulo" className="flex flex-col gap-10">
         <Encabezado id="antes-titulo" titulo={antes.titulo} />
         <Comparativa antes={antes.hoy} despues={antes.con} />
-        <p className="max-w-[54rem] border-t border-hairline pt-8 text-[1.1875rem] leading-relaxed text-copy">{antes.remate}</p>
+        <div className="flex max-w-[54rem] flex-col gap-4 border-t border-hairline pt-8">
+          <p className="text-[1.1875rem] leading-relaxed text-copy">{antes.remate}</p>
+          <p className="text-[0.9375rem]">
+            <EnlaceFlecha href={antes.enlace.href}>{antes.enlace.label}</EnlaceFlecha>
+          </p>
+        </div>
       </Seccion>
 
       {/* Servicios */}
@@ -114,6 +131,12 @@ export default function Home() {
         <p className="text-[0.9375rem] text-haze">{notaIva}</p>
       </Seccion>
 
+      {/* Calculadora de costes de la oficina */}
+      <Seccion id="calculadora" labelledBy="calculadora-titulo" className="flex flex-col gap-10">
+        <Encabezado id="calculadora-titulo" antetitulo={calcAntetitulo} titulo={calcTitulo} texto={calcTexto} />
+        <CalculadoraCostes datos={calcDatos} />
+      </Seccion>
+
       {/* Guía rápida */}
       <Seccion id="guia" tono="claro" labelledBy="guia-titulo" className="flex flex-col gap-10">
         <Encabezado id="guia-titulo" antetitulo={guia.antetitulo} titulo={guia.titulo} texto={guia.texto} />
@@ -137,17 +160,7 @@ export default function Home() {
       {/* Cómo trabajo */}
       <Seccion id="como" labelledBy="como-titulo" className="flex flex-col gap-10">
         <Encabezado id="como-titulo" antetitulo={como.antetitulo} titulo={como.titulo} />
-        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {como.pasos.map((p, i) => (
-            <li key={p.titulo} className="flex flex-col gap-2.5">
-              <span aria-hidden="true" className="font-display text-[2rem] font-bold text-number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-xl font-bold text-primary">{p.titulo}</h3>
-              <p className="leading-relaxed text-copy">{p.texto}</p>
-            </li>
-          ))}
-        </ol>
+        <Pasos pasos={como.pasos} />
       </Seccion>
 
       {/* En persona */}
@@ -217,6 +230,7 @@ export default function Home() {
       {/* Bloques retirados (show: false en site.ts) */}
       {home.sobreMi.show && <SobreMi />}
       {home.resenas.show && <Resenas />}
+      {home.clientes.show && home.clientes.lista.length > 0 && <ResenasClientes />}
       {home.diagnostico.show && <Diagnostico />}
 
       <CierreContacto cierre={home.cierre} />

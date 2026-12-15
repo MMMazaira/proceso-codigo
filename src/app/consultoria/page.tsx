@@ -14,7 +14,7 @@ export default function ConsultoriaPage() {
   const s = c.servicios;
   return (
     <PageShell>
-      <CabeceraPagina antetitulo={c.hero.antetitulo} titulo={c.hero.titulo} texto={c.hero.texto} botones={c.hero.botones} />
+      <CabeceraPagina antetitulo={c.hero.antetitulo} titulo={c.hero.titulo} tituloDestacado={c.hero.tituloDestacado} texto={c.hero.texto} botones={c.hero.botones} />
 
       <Seccion id="servicios" labelledBy="servicios-titulo" className="flex flex-col gap-10">
         <Encabezado id="servicios-titulo" antetitulo={s.antetitulo} titulo={s.titulo} texto={s.texto} />

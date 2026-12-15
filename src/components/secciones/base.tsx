@@ -41,6 +41,16 @@ export function Antetitulo({ children, tono = "blanco" }: { children: React.Reac
   );
 }
 
+// Titular en dos partes: la segunda en turquesa oscuro (sin cursiva). Sin segunda parte, se ve igual que siempre.
+export function TituloDosPartes({ titulo, destacado }: { titulo: string; destacado?: string }) {
+  if (!destacado) return <>{titulo}</>;
+  return (
+    <>
+      {titulo} <span className="text-accent">{destacado}</span>
+    </>
+  );
+}
+
 // Antetítulo + título (h2) + texto de entrada
 export function Encabezado({
   id,
