@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { navCta } from "@/content/site";
 import NavLinks from "./NavLinks";
 
 // Menú hamburguesa para móvil y tableta (por debajo de 1024 px)
@@ -32,13 +30,6 @@ export default function MenuMovil() {
         className="absolute inset-x-0 top-full border-b border-hairline bg-bg px-4 pb-6 shadow-[0_12px_24px_-12px_rgb(7_43_74/0.25)] sm:px-8"
       >
         <NavLinks variant="mobile" onNavigate={cerrar} />
-        <Link
-          href={navCta.href}
-          onClick={cerrar}
-          className="mt-5 block rounded-lg bg-primary px-5 py-3.5 text-center font-semibold text-bg hover:bg-primary-dark"
-        >
-          {navCta.label}
-        </Link>
       </nav>
     </div>
   );

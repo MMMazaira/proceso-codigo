@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navCta, site } from "@/content/site";
+import { site } from "@/content/site";
 import MenuMovil from "./MenuMovil";
 import NavLinks from "./NavLinks";
 
@@ -44,12 +44,6 @@ export default function Header() {
 
         <nav aria-label="Menú principal" className="hidden items-center gap-6 lg:flex">
           <NavLinks variant="desktop" />
-          <Link
-            href={navCta.href}
-            className="whitespace-nowrap rounded-lg bg-primary px-5 py-3 text-[0.9375rem] font-semibold text-bg hover:bg-primary-dark"
-          >
-            {navCta.label}
-          </Link>
         </nav>
 
         <MenuMovil />

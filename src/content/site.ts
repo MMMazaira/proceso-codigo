@@ -45,7 +45,6 @@ export const nav = [
   { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/contacto", label: "Contacto" },
 ];
-export const navCta = { href: "/contacto", label: "Reunión gratis" };
 
 // Pie de página (Blog y QR salen del menú y van aquí)
 export const footer = {
