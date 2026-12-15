@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { services } from "@/content/site";
+import { llamadaZona, services } from "@/content/site";
 import { servicePages, type ServicePage } from "@/content/service-pages";
 
 // Página de un servicio concreto: problema, qué hacemos, cómo trabajamos, preguntas y llamada a contacto.
@@ -122,7 +122,7 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">¿Hablamos?</h2>
-            <p className="mt-2 max-w-xl text-bg/85">Diagnóstico gratuito y sin compromiso, presencial en toda Catalunya u online.</p>
+            <p className="mt-2 max-w-xl text-bg/85">{llamadaZona.servicio}</p>
           </div>
           <Link
             href="/contacto?tema=diagnostico"

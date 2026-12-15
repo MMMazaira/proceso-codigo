@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
-import { Encabezado, Lista, Seccion, euros } from "@/components/secciones/base";
+import { Encabezado, EnlaceFlecha, Lista, Seccion, euros } from "@/components/secciones/base";
 import {
   CabeceraPagina,
   CierreContacto,
@@ -37,6 +37,14 @@ export default function AdministracionPage() {
               <h3 className="text-[1.625rem] font-bold">{t.titulo}</h3>
               <p className="leading-relaxed text-haze">{t.texto}</p>
               <Lista items={t.items} icono="punto" className="text-bg" />
+              {t.nota && <p className="mt-auto border-t border-primary pt-4 text-[0.9375rem] leading-relaxed text-haze">{t.nota}</p>}
+              {t.enlace && (
+                <p>
+                  <EnlaceFlecha href={t.enlace.href} claro>
+                    {t.enlace.label}
+                  </EnlaceFlecha>
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -55,6 +63,16 @@ export default function AdministracionPage() {
           ))}
         </div>
         <p className="-mt-4 max-w-[54rem] text-sm leading-normal text-grey">{a.bonos.nota}</p>
+        {/* Solo el panel, sin bono */}
+        <div className="flex flex-col gap-3 rounded-2xl border border-hairline bg-bg p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <div className="flex flex-col gap-1">
+            <h3 className="text-lg font-bold text-primary">{a.bonos.soloPanel.titulo}</h3>
+            <p className="leading-relaxed text-copy">{a.bonos.soloPanel.texto}</p>
+          </div>
+          <p className="shrink-0">
+            <EnlaceFlecha href={a.bonos.soloPanel.enlace.href}>{a.bonos.soloPanel.enlace.label}</EnlaceFlecha>
+          </p>
+        </div>
         <p className="text-[0.9375rem] text-copy">
           {a.bonos.precioHora !== null && (
             <>

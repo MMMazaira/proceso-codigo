@@ -1,6 +1,8 @@
 // Una página por servicio, pensada para salir en Google con búsquedas concretas
-// (por ejemplo «consultoría Lean Manufacturing Barcelona»).
+// (por ejemplo «automatizaciones con IA Anoia»). La zona sale de ZONA en site.ts.
 // Cada entrada se publica en armartechweb.com/<slug>. Para añadir otra, copia un bloque y cambia el slug.
+
+import { ZONA } from "./site";
 
 export type ServicePage = {
   slug: string;
@@ -35,9 +37,9 @@ const allServicePages: ServicePage[] = [
     linkLabel: "Consultoría Lean Manufacturing",
     title: "Produce más con el mismo equipo, ordenando antes de invertir",
     lead: "Analizamos tu planta, reducimos paradas, tiempos de cambio y desperdicios, y solo después digitalizamos lo que de verdad ayuda. Con más de 30 años de experiencia en automoción detrás.",
-    metaTitle: "Consultoría Lean Manufacturing en Barcelona",
+    metaTitle: `Consultoría Lean Manufacturing en el ${ZONA}`,
     metaDescription:
-      "Consultoría Lean Manufacturing para empresas en Barcelona y Catalunya: mapas de flujo de valor, 5S, reducción de tiempos de cambio y formación del equipo.",
+      `Consultoría Lean Manufacturing para empresas del ${ZONA}: mapas de flujo de valor, 5S, reducción de tiempos de cambio y formación del equipo.`,
     problem:
       "Tiempos de espera, exceso de stock, fallos de calidad y procesos lentos hacen que una empresa pierda dinero sin darse cuenta. Detectamos dónde se pierde valor y lo corregimos.",
     whatHeading: "¿Qué hacemos?",
@@ -72,9 +74,9 @@ const allServicePages: ServicePage[] = [
     linkLabel: "Automatizaciones con IA",
     title: "Tú das los datos una vez; el resto se hace solo",
     lead: "Dictas un presupuesto o marcas un trabajo como terminado, y se preparan el PDF, la factura, los recordatorios de cobro y las respuestas por WhatsApp. Con inteligencia artificial y con las herramientas que ya usas.",
-    metaTitle: "Automatizaciones con IA para pymes en Barcelona",
+    metaTitle: `Automatizaciones con IA para pymes del ${ZONA}`,
     metaDescription:
-      "Automatizamos presupuestos, atención por WhatsApp, citas, facturas y cobros con IA, conectando las herramientas que ya usas. Para pymes y autónomos de Barcelona y Catalunya.",
+      `Automatizamos presupuestos, atención por WhatsApp, citas, facturas y cobros con IA, conectando las herramientas que ya usas. Para pymes y autónomos del ${ZONA}.`,
     problem:
       "En una pequeña empresa se pierden muchas horas cada semana en lo mismo: preparar presupuestos, contestar las mismas preguntas, apuntar citas, copiar datos de un programa a otro y reclamar facturas. Estudiamos cómo trabaja tu negocio y automatizamos esas tareas con las herramientas que ya usas: tu correo, tu calendario, WhatsApp, tus hojas de cálculo y tu programa de facturación.",
     whatHeading: "¿Qué automatizamos?",
@@ -116,11 +118,11 @@ const allServicePages: ServicePage[] = [
     slug: "consultoria-web-barcelona",
     pillar: "web",
     linkLabel: "Consultoría web",
-    title: "Consultoría web para empresas en Barcelona",
+    title: `Consultoría web para empresas del ${ZONA}`,
     lead: "Te ayudamos a que tu web atraiga clientes, no solo visitas.",
-    metaTitle: "Consultoría web para empresas en Barcelona",
+    metaTitle: `Consultoría web para empresas del ${ZONA}`,
     metaDescription:
-      "Auditoría web, posicionamiento en Google, velocidad, versión móvil y estrategia de contenidos, con un informe de mejoras priorizadas. Barcelona y Catalunya.",
+      `Auditoría web, posicionamiento en Google, velocidad, versión móvil y estrategia de contenidos, con un informe de mejoras priorizadas. ${ZONA}.`,
     problem:
       "Muchas webs son bonitas, pero no aparecen en Google, cargan lento o no convierten visitas en contactos. Analizamos la tuya y te decimos exactamente qué mejorar.",
     whatHeading: "¿Qué hacemos?",
@@ -149,9 +151,9 @@ const allServicePages: ServicePage[] = [
     linkLabel: "Actualización y mantenimiento web",
     title: "Tu web siempre al día, sin que tengas que pensar en ella",
     lead: "Actualizo textos, fotos y precios, reviso que funcione y que sea segura, y te digo cada mes cuánta gente la visita y desde dónde. Una cuota mensual fija, sin sorpresas.",
-    metaTitle: "Actualización y mantenimiento de páginas web en Barcelona",
+    metaTitle: `Actualización y mantenimiento de páginas web en el ${ZONA}`,
     metaDescription:
-      "Rediseño, adaptación a móviles, velocidad, actualización de contenidos, copias de seguridad y mantenimiento mensual de tu web. Barcelona y Catalunya.",
+      `Rediseño, adaptación a móviles, velocidad, actualización de contenidos, copias de seguridad y mantenimiento mensual de tu web. ${ZONA}.`,
     problem:
       "Una web anticuada da mala imagen, puede tener fallos de seguridad y pierde posiciones en Google. Nos encargamos de renovarla y mantenerla para que tú no tengas que preocuparte.",
     whatHeading: "¿Qué hacemos?",
@@ -183,9 +185,9 @@ const allServicePages: ServicePage[] = [
     linkLabel: "Diseño de páginas web",
     title: "Una web que te trae clientes, no solo una tarjeta de visita",
     lead: "Webs rápidas para pequeños negocios y pymes, preparadas para salir en Google, con WhatsApp y formulario de contacto, y fáciles de actualizar. Te la entrego funcionando y, si quieres, me encargo de mantenerla al día.",
-    metaTitle: "Diseño de páginas web para empresas en Barcelona",
+    metaTitle: `Diseño de páginas web para empresas del ${ZONA}`,
     metaDescription:
-      "Diseñamos y desarrollamos webs corporativas adaptadas a móvil, con SEO básico, formulario de contacto y textos legales. Barcelona y Catalunya.",
+      `Diseñamos y desarrollamos webs corporativas adaptadas a móvil, con SEO básico, formulario de contacto y textos legales. ${ZONA}.`,
     problem:
       "Sin una web clara, tus clientes no entienden qué haces ni cómo contactarte, y acaban yendo a la competencia. Creamos una web que explica bien tu negocio y convierte visitas en contactos.",
     whatHeading: "¿Qué incluye?",
@@ -217,7 +219,7 @@ const allServicePages: ServicePage[] = [
     lead: "Desarrollo aplicaciones web para pequeños negocios y pymes: clientes, pedidos, partes de trabajo o stock, todo en un solo sitio y desde el móvil o el ordenador. Empiezas con lo que necesitas hoy y lo ampliamos cuando crezcas.",
     metaTitle: "Aplicaciones web a medida para pequeños negocios y pymes",
     metaDescription:
-      "Desarrollo de aplicaciones web a medida para pymes y autónomos: clientes, pedidos, partes de trabajo y stock, desde el móvil o el ordenador. Anoia, Baix Llobregat y Barcelona.",
+      `Desarrollo de aplicaciones web a medida para pymes y autónomos: clientes, pedidos, partes de trabajo y stock, desde el móvil o el ordenador. ${ZONA}.`,
     problem:
       "Muchos negocios trabajan con hojas de cálculo que se duplican, libretas y programas que cuestan cada mes y solo usan a medias. La información se pierde entre el móvil, el correo y el ordenador. Hacemos una aplicación sencilla con lo que tu negocio necesita de verdad, y nada más.",
     whatHeading: "¿Qué puede hacer tu aplicación?",
@@ -249,9 +251,9 @@ const allServicePages: ServicePage[] = [
     linkLabel: "Digitalización industrial",
     title: "Digitalización de procesos industriales",
     lead: "Deja atrás el papel y las hojas de cálculo con aplicaciones hechas para tu planta.",
-    metaTitle: "Digitalización de procesos industriales en Catalunya",
+    metaTitle: `Digitalización de procesos industriales en el ${ZONA}`,
     metaDescription:
-      "Aplicaciones a medida para partes de producción, incidencias, indicadores, costes y gestión documental. Digitalización industrial para pymes en Catalunya.",
+      `Aplicaciones a medida para partes de producción, incidencias, indicadores, costes y gestión documental. Digitalización industrial para pymes del ${ZONA}.`,
     problem:
       "Partes en papel, datos repetidos en varias hojas de cálculo e indicadores que llegan tarde hacen difícil saber qué pasa en la planta. Digitalizamos esos procesos para que la información llegue a tiempo y sin errores.",
     whatHeading: "¿Qué digitalizamos?",
@@ -282,7 +284,7 @@ const allServicePages: ServicePage[] = [
     linkLabel: "Formación técnica para empresas",
     title: "Formación técnica para empresas",
     lead: "Formación práctica en Lean, energía, electricidad, vehículo eléctrico y robótica.",
-    metaTitle: "Formación técnica para empresas en Barcelona y Catalunya",
+    metaTitle: `Formación técnica para empresas del ${ZONA}`,
     metaDescription:
       "Cursos in-company de Lean, riesgo eléctrico, vehículo eléctrico, energía y robótica, adaptados a tu equipo. Pueden ser bonificables por FUNDAE.",
     problem:

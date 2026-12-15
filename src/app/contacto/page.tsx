@@ -15,7 +15,12 @@ export default async function ContactoPage({
   const defaultTopic = (tema && Object.hasOwn(contact.temasPorEnlace, tema) && contact.temasPorEnlace[tema]) || "";
   return (
     <PageShell>
-      <PageIntro title={contact.heading} intro={contact.body} />
+      <PageIntro
+        antetitulo={contact.antetitulo}
+        title={contact.heading}
+        tituloDestacado={contact.headingDestacado}
+        intro={contact.body}
+      />
       <Contact defaultTopic={defaultTopic} />
     </PageShell>
   );

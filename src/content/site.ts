@@ -1,6 +1,16 @@
 // Todo el contenido editable del sitio vive aquí.
 // Cambia el nombre de marca, textos o datos de contacto sin tocar los componentes.
 
+// Zona de trabajo: la misma en toda la web (textos, títulos para Google y llamadas a la acción).
+// La dirección real (Piera, Barcelona) se mantiene solo donde es una dirección: ubicación, aviso legal y datos para Google.
+export const ZONA = "Anoia y Baix Llobregat";
+
+// Llamadas al final de las páginas de servicio y de los artículos del blog
+export const llamadaZona = {
+  servicio: `Diagnóstico gratuito y sin compromiso, en tu negocio en el ${ZONA} u online.`,
+  blog: `Pide tu diagnóstico gratuito y te decimos cuánto tiempo podrías ahorrar. Sin compromiso, en tu negocio en el ${ZONA} u online.`,
+};
+
 export const site = {
   name: "Armartech",
   tagline: "Gestión administrativa y tecnológica por horas",
@@ -8,7 +18,7 @@ export const site = {
   // Descripción para Google y redes (máximo unos 155 caracteres)
   description:
     "Administrativa externa por horas para autónomos y pymes del Anoia y el Baix Llobregat: facturas, cobros y tecnología al día. Primera reunión gratis.",
-  location: "Piera (Barcelona) · Anoia y Baix Llobregat",
+  location: `Piera (Barcelona) · ${ZONA}`,
   locale: "es_ES",
   // Correo único de empresa. Provisional: cámbialo cuando tengas el dominio y el buzón creados.
   email: "info@armartechweb.com",
@@ -27,17 +37,11 @@ export const site = {
   clarityId: "zj3w59zr9c",
 };
 
-// Imágenes de fondo opcionales. Si el archivo existe en /public se usa;
-// si no, se muestra un fondo azul con trama técnica. Formato recomendado: JPG horizontal de 1920 px.
-export const images = {
-  pageHeader: "images/cabecera.jpg",
-};
-
 // Menú principal (todas las páginas)
 export const nav = [
+  { href: "/administracion", label: "Administración" },
   { href: "/consultoria", label: "Consultoría" },
   { href: "/formacion", label: "Formación" },
-  { href: "/administracion", label: "Administración" },
   { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/contacto", label: "Contacto" },
 ];
@@ -45,8 +49,8 @@ export const navCta = { href: "/contacto", label: "Reunión gratis" };
 
 // Pie de página (Blog y QR salen del menú y van aquí)
 export const footer = {
-  lema: "Tú trabajas, tu negocio contesta",
-  zona: "Piera (Barcelona) · Anoia y Baix Llobregat",
+  lema: "Gestión administrativa y tecnológica por horas",
+  zona: `Piera (Barcelona) · ${ZONA}`,
   enlaces: [
     { href: "/blog", label: "Blog" },
     { href: "/herramientas/qr-resenas", label: "QR de reseñas gratis" },
@@ -486,6 +490,8 @@ export const administracion = {
       {
         titulo: "Gestión tecnológica",
         texto: "La parte digital de tu negocio, en manos de una desarrolladora.",
+        nota: "Automatizaciones sueltas dentro de tus horas; si quieres dejar la oficina automatizada de una vez, mira la consultoría.",
+        enlace: { href: "/consultoria#servicios", label: "Ver consultoría" },
         items: [
           "Web actualizada: textos, precios y fotos",
           "Correo, agenda y documentos en la nube",
@@ -591,6 +597,12 @@ export const administracion = {
     nota: "Cifras orientativas. En la primera reunión vemos tu volumen real y te digo qué bono te encaja. Si te sobra o te falta, cambias de bono el mes siguiente.",
     precioHora: 35,
     notaHoras: "Horas sueltas:",
+    // Tarjeta pequeña debajo de los bonos
+    soloPanel: {
+      titulo: "Solo el panel",
+      texto: "¿Solo quieres ver tus números? Panel de rentabilidad mensual y 30 minutos al mes conmigo, sin bono: 49 €/mes.",
+      enlace: { href: "/contacto?tema=administracion", label: "Pedir información" },
+    },
   },
   gestoria: {
     titulo: "Lo que llevo yo y lo que sigue con tu gestoría",
@@ -672,13 +684,14 @@ export const consultoria = {
     titulo: "De saber dónde se pierde el dinero",
     tituloDestacado: "a dejarlo resuelto.",
     texto:
-      "Soy contable y desarrolladora: primero miro tus números, después dejo funcionando lo que te ahorra tiempo y dinero, y cada mes te digo cómo vas. Voy a tu negocio en el Anoia y el Baix Llobregat.",
+      "Soy contable y desarrolladora: primero miro tus números y después dejo funcionando lo que te ahorra tiempo y dinero, con precio cerrado. Voy a tu negocio en el Anoia y el Baix Llobregat.",
     botones: [{ href: "/contacto?tema=consultoria", label: "Pide una reunión gratis" }] as Enlace[],
   },
   servicios: {
-    antetitulo: "Tres pasos",
-    titulo: "Entender tus números, dejarlo funcionando y mantenerlo al día",
-    texto: "Puedes empezar por el primero y seguir solo si te compensa. Cada paso tiene precio cerrado.",
+    antetitulo: "Proyectos con precio cerrado",
+    titulo: "Entender tus números y dejarlo funcionando",
+    texto:
+      "Cada proyecto tiene principio, fin y precio cerrado. Cuando termina, lo usas tú o, si prefieres que lo lleve yo cada mes, pasas a un bono de horas.",
     lista: [
       {
         antetitulo: "1 · Entender tus números",
@@ -700,21 +713,11 @@ export const consultoria = {
         texto: "Presupuestos que salen tarde, cobros que nadie reclama y datos que se copian dos veces.",
         remate:
           "Dejo escrito cómo trabajáis y funcionando 3 automatizaciones: presupuestos, recordatorios de cobro y citas por WhatsApp. Tu equipo sale sabiendo usarlas.",
-        nota: "Mantenimiento opcional desde 29 € al mes.",
+        nota: "Después, mantenimiento desde 29 € al mes o dentro de tu bono de horas.",
         enlace: { href: "/contacto?tema=consultoria", label: "Pedir propuesta" },
       },
-      {
-        antetitulo: "3 · Mantenerlo al día",
-        titulo: "Tus números cada mes",
-        precio: 49,
-        unidad: "/mes",
-        texto: "Te enteras de cómo ha ido el trimestre cuando ya ha cerrado.",
-        remate:
-          "Un panel con lo que facturas, lo que te cuesta y lo pendiente de cobro, y 30 minutos al mes conmigo para revisarlo.",
-        nota: "Incluido en el bono Empresa.",
-        enlace: { href: "/administracion#bonos", label: "Ver bonos de horas" },
-      },
     ] as Oferta[],
+    enlaceBonos: { href: "/administracion#bonos", label: "¿Prefieres que lo lleve yo cada mes? Ver bonos de horas" },
     lean: {
       antetitulo: "Para talleres y plantas",
       titulo: "Lean Manufacturing en producción",
@@ -997,7 +1000,7 @@ export const home = {
       {
         titulo: "Gestión administrativa y tecnológica",
         texto:
-          "Delega facturas, cobros, presupuestos y la parte digital de tu negocio, por horas y sin contratar a nadie.",
+          "Delega facturas, cobros, presupuestos y la parte digital de tu negocio, sin contratar a nadie. Cada mes, por horas.",
         desde: desde(administracion.bonos.lista),
         unidad: "/mes",
         enlace: { href: "/administracion", label: "Ver bonos de horas" },
@@ -1005,7 +1008,7 @@ export const home = {
       {
         titulo: "Rentabilidad y automatización",
         texto:
-          "Para saber dónde ganas y dónde pierdes dinero, y dejarlo resuelto con herramientas que funcionan desde el primer mes.",
+          "Un proyecto con precio cerrado para saber dónde ganas y dónde pierdes dinero, y dejarlo resuelto con herramientas que funcionan desde el primer mes.",
         // Solo los servicios de pago único (la cuota mensual no cuenta para el «desde»)
         desde: desde(consultoria.servicios.lista.filter((o) => o.unidad === "pago único")),
         unidad: "",
@@ -1144,8 +1147,10 @@ export const home = {
 export const notaIva = "Precios sin IVA.";
 
 export const contact = {
-  heading: "Contacto",
-  body: "Cuéntanos qué quieres mejorar y te preparamos un diagnóstico gratuito, sin compromiso. Trabajamos de forma presencial en toda Catalunya, híbrida u online.",
+  antetitulo: "Contacto",
+  heading: "Hablemos",
+  headingDestacado: "de tu oficina",
+  body: "Cuéntame qué te quita tiempo y te propongo por dónde empezar. La primera reunión es gratis, en tu negocio o por videollamada. Te respondo en menos de 24 horas laborables.",
   topics: [
     "Primera reunión gratis",
     "Bono de horas de administración",

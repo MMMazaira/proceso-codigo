@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PageShell, { PageIntro } from "@/components/PageShell";
 import HerramientaBanner from "@/components/HerramientaBanner";
 import { posts } from "@/content/blog";
-import { ctaDiagnostico, site } from "@/content/site";
+import { ctaDiagnostico, llamadaZona, site } from "@/content/site";
 
 // Una página por artículo (armartechweb.com/blog/<slug>), generada a partir de src/content/blog.ts.
 export const dynamicParams = false;
@@ -102,10 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">{post.pregunta}</h2>
-            <p className="mt-2 max-w-xl text-bg/85">
-              Pide tu diagnóstico gratuito y te decimos cuánto tiempo podrías ahorrar. Sin compromiso, presencial en
-              Catalunya u online.
-            </p>
+            <p className="mt-2 max-w-xl text-bg/85">{llamadaZona.blog}</p>
           </div>
           <Link
             href={ctaDiagnostico.href}

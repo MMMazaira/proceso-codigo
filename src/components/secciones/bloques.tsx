@@ -3,31 +3,32 @@ import { Antetitulo, Boton, EnlaceFlecha, Lista, Precio, Seccion, TituloDosParte
 
 // Bloques de sección que se repiten entre páginas.
 
-// Cabecera de las páginas de servicio: antetítulo, H1, texto y botones (fondo claro, columna estrecha)
+// Cabecera de página: antetítulo, H1, texto y botones (fondo claro, columna estrecha).
+// También la usa PageIntro en las páginas interiores (blog, contacto, servicios…).
 export function CabeceraPagina({
   antetitulo,
   titulo,
   tituloDestacado,
   texto,
-  botones,
+  botones = [],
 }: {
-  antetitulo: string;
+  antetitulo?: string;
   titulo: string;
   tituloDestacado?: string;
-  texto: string;
-  botones: (EnlaceT & { variante?: "principal" | "borde" })[];
+  texto?: string;
+  botones?: (EnlaceT & { variante?: "principal" | "borde" })[];
 }) {
   return (
     <section aria-labelledby="titulo-pagina" className="bg-paper">
       <div className="mx-auto flex max-w-[55rem] flex-col gap-5 px-4 py-14 sm:px-8 md:py-18">
-        <Antetitulo>{antetitulo}</Antetitulo>
+        {antetitulo && <Antetitulo>{antetitulo}</Antetitulo>}
         <h1
           id="titulo-pagina"
           className="text-[clamp(2.3rem,6vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.02em] text-primary"
         >
           <TituloDosPartes titulo={titulo} destacado={tituloDestacado} />
         </h1>
-        <p className="text-lg leading-relaxed text-copy md:text-xl">{texto}</p>
+        {texto && <p className="text-lg leading-relaxed text-copy md:text-xl">{texto}</p>}
         {botones.length > 0 && (
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {botones.map((b) => (
