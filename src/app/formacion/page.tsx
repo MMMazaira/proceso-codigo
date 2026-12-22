@@ -6,7 +6,7 @@ import {
   CierreContacto,
   Pasos,
   PreguntasFrecuentes,
-  TarjetaOferta,
+  RejillaOfertas,
   faqJsonLd,
 } from "@/components/secciones/bloques";
 import { formacion as f, recursosVisibles } from "@/content/site";
@@ -31,11 +31,7 @@ export default function FormacionPage() {
 
       <Seccion id="talleres" labelledBy="talleres-titulo" className="flex flex-col gap-9">
         <Encabezado id="talleres-titulo" antetitulo={f.talleres.antetitulo} titulo={f.talleres.titulo} texto={f.talleres.texto} />
-        <div className="grid items-start gap-6 md:grid-cols-2">
-          {f.talleres.lista.map((o) => (
-            <TarjetaOferta key={o.titulo} oferta={o} />
-          ))}
-        </div>
+        <RejillaOfertas ofertas={f.talleres.lista} />
       </Seccion>
 
       {/* Formación técnica: temas y cómo se prepara el curso */}

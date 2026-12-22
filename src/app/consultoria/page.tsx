@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import { Antetitulo, Boton, Encabezado, EnlaceFlecha, Seccion } from "@/components/secciones/base";
-import { CabeceraPagina, CierreContacto, TarjetaOferta } from "@/components/secciones/bloques";
+import { CabeceraPagina, CierreContacto, RejillaOfertas } from "@/components/secciones/bloques";
 import { consultoria as c, notaIva } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -18,13 +18,9 @@ export default function ConsultoriaPage() {
 
       <Seccion id="servicios" labelledBy="servicios-titulo" className="flex flex-col gap-10">
         <Encabezado id="servicios-titulo" antetitulo={s.antetitulo} titulo={s.titulo} texto={s.texto} />
-        <div className="grid items-start gap-6 md:grid-cols-2">
-          {s.lista.map((o) => (
-            <TarjetaOferta key={o.titulo} oferta={o} fondo="gris" fondoDestacado="turquesa" />
-          ))}
-        </div>
+        <RejillaOfertas ofertas={s.lista} fondo="gris" fondoDestacado="turquesa" />
         <p className="-mt-4 text-[1.0625rem]">
-          <EnlaceFlecha href={s.enlaceBonos.href}>{s.enlaceBonos.label}</EnlaceFlecha>
+          <EnlaceFlecha href={s.enlacePlanes.href}>{s.enlacePlanes.label}</EnlaceFlecha>
         </p>
 
         {/* Lean en planta */}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { contactoDirecto, type Cierre, type Enlace as EnlaceT, type Oferta, type Paso, type Pregunta } from "@/content/site";
 import { Antetitulo, Boton, EnlaceFlecha, Lista, Precio, Seccion, TituloDosPartes } from "./base";
 
@@ -67,45 +68,127 @@ export function Comparativa({
   );
 }
 
-// Tarjeta con precio: bonos, servicios de consultoría y talleres
-export function TarjetaOferta({
-  oferta,
+// Huecos de una tarjeta de oferta, en orden. La etiqueta («El más elegido») va
+// aparte, como pestaña sobre el borde, y no ocupa fila.
+const HUECOS = ["antetitulo", "titulo", "precio", "texto", "remate", "listas", "volumen", "nota", "enlace"] as const;
+type Hueco = (typeof HUECOS)[number];
+
+function tieneHueco(o: Oferta, h: Hueco) {
+  if (h === "listas") return Boolean(o.listas?.length);
+  if (h === "titulo" || h === "precio") return true;
+  return Boolean(o[h]);
+}
+
+// Rejilla de tarjetas con precio: planes, servicios de consultoría y talleres.
+// Móvil: una columna a todo el ancho. Tableta (640–1023 px): una columna
+// centrada de 520 px como máximo. Desde 1024 px: una columna por oferta (2 o 3),
+// y con subgrid cada fila (título, precio, horas, frase, para quién, lista…)
+// empieza a la misma altura en todas las tarjetas.
+export function RejillaOfertas({
+  ofertas,
   fondo = "blanco",
   fondoDestacado = "blanco",
 }: {
-  oferta: Oferta;
+  ofertas: Oferta[];
   fondo?: "blanco" | "gris";
   fondoDestacado?: "blanco" | "turquesa";
 }) {
+  // Solo las filas que usa alguna tarjeta; las demás dejan su hueco vacío
+  const huecos = HUECOS.filter((h) => ofertas.some((o) => tieneHueco(o, h)));
+  const columnas = ofertas.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
+  return (
+    <div
+      className={`rejilla-ofertas mx-auto grid w-full max-w-[32.5rem] gap-8 lg:max-w-none lg:gap-x-6 lg:gap-y-3.5 ${columnas}`}
+    >
+      {ofertas.map((o) => (
+        <TarjetaOferta
+          key={o.titulo}
+          oferta={o}
+          huecos={huecos}
+          fondo={fondo}
+          fondoDestacado={fondoDestacado}
+        />
+      ))}
+    </div>
+  );
+}
+
+function TarjetaOferta({
+  oferta,
+  huecos,
+  fondo,
+  fondoDestacado,
+}: {
+  oferta: Oferta;
+  huecos: readonly Hueco[];
+  fondo: "blanco" | "gris";
+  fondoDestacado: "blanco" | "turquesa";
+}) {
   const o = oferta;
   const caja = o.destacado
-    ? `border-2 border-accent ${fondoDestacado === "turquesa" ? "bg-accent-soft" : "bg-bg"}`
-    : `border border-hairline ${fondo === "gris" ? "bg-card" : "bg-bg"}`;
+    ? // Borde de 2 px: se resta 1 px de relleno para que el contenido no baje respecto a las demás
+      `border-2 border-accent p-[calc(1.5rem-1px)] sm:p-[calc(2rem-1px)] ${fondoDestacado === "turquesa" ? "bg-accent-soft" : "bg-bg"}`
+    : `border border-hairline p-6 sm:p-8 ${fondo === "gris" ? "bg-card" : "bg-bg"}`;
+
+  const contenido = (h: Hueco) => {
+    switch (h) {
+      case "antetitulo":
+        return o.antetitulo ? (
+          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-accent">{o.antetitulo}</p>
+        ) : null;
+      case "titulo":
+        return <h3 className="text-2xl font-bold text-primary">{o.titulo}</h3>;
+      case "precio":
+        return <Precio precio={o.precio} unidad={o.unidad} desde={o.desde} />;
+      case "texto":
+        return <p className="leading-relaxed text-copy">{o.texto}</p>;
+      case "remate":
+        return o.remate ? <p className="text-[0.9375rem] font-semibold leading-normal text-deep">{o.remate}</p> : null;
+      case "listas":
+        return o.listas?.length ? (
+          <div className="flex flex-col gap-4">
+            {o.listas.map((l) => (
+              <div key={l.titulo} className="flex flex-col gap-2">
+                <p className="text-[0.9375rem] font-bold text-primary">{l.titulo}</p>
+                <Lista items={l.items} icono="punto" className="text-[0.9375rem] text-copy" />
+              </div>
+            ))}
+          </div>
+        ) : null;
+      case "volumen":
+        return o.volumen ? <p className="text-sm leading-normal text-grey">{o.volumen}</p> : null;
+      case "nota":
+        return o.nota ? <p className="text-sm leading-normal text-grey">{o.nota}</p> : null;
+      case "enlace":
+        return o.enlace ? (
+          <p className="pt-1">
+            <EnlaceFlecha href={o.enlace.href}>{o.enlace.label}</EnlaceFlecha>
+          </p>
+        ) : null;
+    }
+  };
+
   return (
-    <div className={`flex flex-col gap-3.5 rounded-2xl p-6 sm:p-8 ${caja}`}>
+    <div
+      className={`tarjeta-oferta relative flex flex-col gap-3.5 rounded-2xl text-left ${caja}`}
+      style={{ "--filas": huecos.length } as CSSProperties}
+    >
       {o.etiqueta && (
-        <p className="self-start rounded-full bg-accent px-2.5 py-1 text-[0.8125rem] font-semibold text-bg">{o.etiqueta}</p>
-      )}
-      {o.antetitulo && (
-        <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-accent">{o.antetitulo}</p>
-      )}
-      <h3 className="text-2xl font-bold text-primary">{o.titulo}</h3>
-      <Precio precio={o.precio} unidad={o.unidad} className={o.horas ? "text-4xl" : "text-[2rem]"} />
-      {o.horas && <p className="font-semibold text-accent">{o.horas}</p>}
-      <p className="leading-relaxed text-copy">{o.texto}</p>
-      {o.remate && <p className="text-[0.9375rem] font-semibold leading-normal text-deep">{o.remate}</p>}
-      {o.listas?.map((l) => (
-        <div key={l.titulo} className="flex flex-col gap-2">
-          <p className="text-[0.9375rem] font-bold text-primary">{l.titulo}</p>
-          <Lista items={l.items} icono="punto" className="text-[0.9375rem] text-copy" />
-        </div>
-      ))}
-      {o.nota && <p className="text-sm leading-normal text-grey">{o.nota}</p>}
-      {o.enlace && (
-        <p className="mt-auto pt-1">
-          <EnlaceFlecha href={o.enlace.href}>{o.enlace.label}</EnlaceFlecha>
+        <p className="absolute -top-3.5 left-6 max-w-[calc(100%-3rem)] truncate rounded-full bg-accent px-3 py-1 text-[0.8125rem] font-semibold leading-5 text-bg sm:left-8 sm:max-w-[calc(100%-4rem)]">
+          {o.etiqueta}
         </p>
       )}
+      {huecos.map((h) => {
+        const c = contenido(h);
+        // Hueco vacío: con subgrid ocupa su fila (sin contenido) para que las
+        // filas cuadren; sin subgrid se oculta para no sumar espacio (globals.css)
+        if (!c) return <div key={h} aria-hidden="true" className="hueco-vacio hidden" />;
+        return (
+          <div key={h} className={`hueco-${h} min-w-0`}>
+            {c}
+          </div>
+        );
+      })}
     </div>
   );
 }

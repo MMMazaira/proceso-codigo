@@ -7,10 +7,10 @@ import {
   Comparativa,
   Pasos,
   PreguntasFrecuentes,
-  TarjetaOferta,
+  RejillaOfertas,
   faqJsonLd,
 } from "@/components/secciones/bloques";
-import { administracion as a, notaIva } from "@/content/site";
+import { administracion as a } from "@/content/site";
 
 export const metadata: Metadata = {
   title: { absolute: a.seo.title },
@@ -55,32 +55,35 @@ export default function AdministracionPage() {
         <Comparativa antes={a.ahorro.antes} despues={a.ahorro.despues} iconos={false} />
       </Seccion>
 
-      <Seccion id="bonos" tono="claro" labelledBy="bonos-titulo" className="flex flex-col gap-10">
-        <Encabezado id="bonos-titulo" titulo={a.bonos.titulo} texto={a.bonos.texto} />
-        <div className="grid gap-6 md:grid-cols-3">
-          {a.bonos.lista.map((b) => (
-            <TarjetaOferta key={b.titulo} oferta={b} />
-          ))}
+      {/* Ancla antigua (#bonos) para no romper enlaces: lleva a los planes */}
+      <span id="bonos" aria-hidden="true" className="block scroll-mt-24" />
+      <Seccion id="planes" tono="claro" labelledBy="planes-titulo" className="flex flex-col gap-10">
+        <Encabezado id="planes-titulo" titulo={a.planes.titulo} texto={a.planes.texto} />
+        <RejillaOfertas ofertas={a.planes.lista} />
+        <div className="-mt-4 flex max-w-[54rem] flex-col gap-2">
+          <p className="text-sm leading-normal text-grey">{a.planes.nota}</p>
+          <p className="text-[0.9375rem] font-semibold leading-normal text-deep">{a.planes.gestoria}</p>
         </div>
-        <p className="-mt-4 max-w-[54rem] text-sm leading-normal text-grey">{a.bonos.nota}</p>
-        {/* Solo el panel, sin bono */}
+        {/* Lo que no entra en ningún plan */}
+        <div className="flex flex-col gap-3 rounded-2xl border border-hairline bg-bg p-6 sm:p-8">
+          <h3 className="text-lg font-bold text-primary">{a.planes.noIncluye.titulo}</h3>
+          <Lista items={a.planes.noIncluye.items} icono="aspa" className="text-[0.9375rem] text-copy" />
+        </div>
+        {/* Solo el panel, sin plan */}
         <div className="flex flex-col gap-3 rounded-2xl border border-hairline bg-bg p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
           <div className="flex flex-col gap-1">
-            <h3 className="text-lg font-bold text-primary">{a.bonos.soloPanel.titulo}</h3>
-            <p className="leading-relaxed text-copy">{a.bonos.soloPanel.texto}</p>
+            <h3 className="text-lg font-bold text-primary">{a.planes.soloPanel.titulo}</h3>
+            <p className="leading-relaxed text-copy">{a.planes.soloPanel.texto}</p>
           </div>
           <p className="shrink-0">
-            <EnlaceFlecha href={a.bonos.soloPanel.enlace.href}>{a.bonos.soloPanel.enlace.label}</EnlaceFlecha>
+            <EnlaceFlecha href={a.planes.soloPanel.enlace.href}>{a.planes.soloPanel.enlace.label}</EnlaceFlecha>
           </p>
         </div>
-        <p className="text-[0.9375rem] text-copy">
-          {a.bonos.precioHora !== null && (
-            <>
-              {a.bonos.notaHoras} {euros(a.bonos.precioHora)}/hora.{" "}
-            </>
-          )}
-          {notaIva}
-        </p>
+        {a.planes.precioHora !== null && (
+          <p className="text-[0.9375rem] text-copy">
+            {a.planes.notaHoras} {euros(a.planes.precioHora)}/hora.
+          </p>
+        )}
       </Seccion>
 
       {/* Lo que llevo yo y lo que sigue con la gestoría */}

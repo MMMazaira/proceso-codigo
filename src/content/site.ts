@@ -1,14 +1,16 @@
 // Todo el contenido editable del sitio vive aquí.
 // Cambia el nombre de marca, textos o datos de contacto sin tocar los componentes.
 
-// Zona de trabajo: la misma en toda la web (textos, títulos para Google y llamadas a la acción).
+// Zona de trabajo: la misma en toda la web. ZONA para la línea de ubicación y frases sueltas; ZONA_TEXTO dentro de una frase.
 // La dirección real (Piera, Barcelona) se mantiene solo donde es una dirección: ubicación, aviso legal y datos para Google.
 export const ZONA = "Anoia y Baix Llobregat";
+// Dentro de una frase («en el …», «del …»)
+export const ZONA_TEXTO = "Anoia y el Baix Llobregat";
 
 // Llamadas al final de las páginas de servicio y de los artículos del blog
 export const llamadaZona = {
-  servicio: `Diagnóstico gratuito y sin compromiso, en tu negocio en el ${ZONA} u online.`,
-  blog: `Pide tu diagnóstico gratuito y te decimos cuánto tiempo podrías ahorrar. Sin compromiso, en tu negocio en el ${ZONA} u online.`,
+  servicio: `Diagnóstico gratuito y sin compromiso, en tu negocio en el ${ZONA_TEXTO} u online.`,
+  blog: `Pide tu diagnóstico gratuito y te decimos cuánto tiempo podrías ahorrar. Sin compromiso, en tu negocio en el ${ZONA_TEXTO} u online.`,
 };
 
 export const site = {
@@ -435,21 +437,28 @@ const cierreHoras: Cierre = {
   texto: "Cuéntamelo en una primera reunión sin compromiso y te digo cuánto puedes ahorrar.",
 };
 
-// Tarjeta con precio (bonos, consultoría y talleres)
+// Tarjeta con precio (planes, consultoría y talleres)
 export type Oferta = {
   antetitulo?: string;
   titulo: string;
   precio: number;
   unidad: string;
+  // «desde» delante del precio
+  desde?: boolean;
   texto: string;
-  horas?: string;
   destacado?: boolean;
   etiqueta?: string;
   remate?: string;
   listas?: { titulo: string; items: string[] }[];
+  // Texto pequeño debajo de «Incluye» (volumen del plan)
+  volumen?: string;
   nota?: string;
   enlace?: Enlace;
 };
+
+// Plan mensual de /administracion: una Oferta con el tope de documentos al mes
+// que usa la calculadora de la portada para recomendarlo.
+export type Plan = Oferta & { documentos: number };
 
 // Paso numerado («Cómo empezamos», «Así empezamos») y pregunta frecuente
 export type Resena = { nombre: string; negocio: string; localidad: string; texto: string };
@@ -459,16 +468,16 @@ export type Pregunta = { pregunta: string; respuesta: string };
 // ── /administracion ─────────────────────────────────────────────────────────
 export const administracion = {
   seo: {
-    title: "Administrativa externa por horas para pymes | Armartech",
+    title: "Administrativa externa para pymes: planes mensuales | Armartech",
     description:
-      "Bonos de horas desde 180 €/mes para autónomos y pymes del Anoia y el Baix Llobregat: facturas, cobros, proveedores y tecnología, coordinado con tu gestoría.",
+      "Planes mensuales desde 180 €/mes para autónomos y pymes del Anoia y el Baix Llobregat: facturas, cobros, proveedores y tecnología, coordinado con tu gestoría.",
   },
   hero: {
     antetitulo: "Gestión administrativa y tecnológica",
     titulo: "Delega la oficina,",
     tituloDestacado: "no el control.",
     texto:
-      "Facturas, cobros, presupuestos, proveedores y la parte digital de tu negocio, por horas. Pagas solo lo que usas y cada mes recibes tus números.",
+      "Facturas, cobros, presupuestos, proveedores y la parte digital de tu negocio, con un plan mensual según lo que quieras delegar. Cada mes recibes un informe y tus números. Para talleres, carpinterías, pequeños fabricantes, instaladores y autónomos.",
     botones: [{ href: "/contacto?tema=administracion", label: "Pide una reunión gratis" }] as Enlace[],
   },
   servicios: {
@@ -489,7 +498,7 @@ export const administracion = {
       {
         titulo: "Gestión tecnológica",
         texto: "La parte digital de tu negocio, en manos de una desarrolladora.",
-        nota: "Automatizaciones sueltas dentro de tus horas; si quieres dejar la oficina automatizada de una vez, mira la consultoría.",
+        nota: "Automatizaciones sueltas dentro de tu plan; si quieres dejar la oficina automatizada de una vez, mira la consultoría.",
         enlace: { href: "/consultoria#servicios", label: "Ver consultoría" },
         items: [
           "Web actualizada: textos, precios y fotos",
@@ -504,7 +513,7 @@ export const administracion = {
   ahorro: {
     titulo: "Lo que ahorras al no contratar",
     texto:
-      "En la mayoría de autónomos y pymes, la gestión administrativa y tecnológica no llena una jornada. Con un bono de horas pagas el trabajo hecho, no un puesto.",
+      "En la mayoría de autónomos y pymes, la gestión administrativa y tecnológica no llena una jornada. Con un plan mensual pagas el trabajo hecho, no un puesto.",
     antes: {
       titulo: "Contratar a alguien",
       items: [
@@ -516,9 +525,9 @@ export const administracion = {
       ],
     },
     despues: {
-      titulo: "Armartech por horas",
+      titulo: "Armartech con un plan mensual",
       items: [
-        "Solo pagas las horas que usas, con una factura al mes",
+        "Una cuota fija según lo que delegas, con una factura al mes",
         "Sin contrato laboral ni costes sociales",
         "Experiencia en contabilidad desde el primer día",
         "Uso mis propias herramientas",
@@ -526,80 +535,98 @@ export const administracion = {
       ],
     },
   },
-  bonos: {
-    titulo: "Bonos de horas al mes",
+  planes: {
+    titulo: "Planes mensuales",
     texto:
-      "Los tres bonos hacen las mismas tareas: eliges según cuántas facturas mueves. Las horas se reparten entre administración y tecnología como te convenga, y cada mes recibes el detalle de en qué se han usado.",
-    // texto: frase del cliente · remate: para quién es · listas: qué incluye
+      "Eliges el plan según lo que quieres delegar. Cada plan tiene un volumen orientativo de documentos al mes; en la primera reunión vemos el tuyo y te digo cuál te encaja. Cada mes recibes un informe de lo que he hecho.",
+    // texto: frase del cliente · remate: la promesa · listas: qué incluye · volumen: tope orientativo
+    // documentos: tope que usa la calculadora de la portada (el último plan recoge todo lo que pase del anterior)
     lista: [
       {
-        titulo: "Básico",
+        titulo: "Orden",
+        desde: true,
         precio: 180,
         unidad: "/mes",
-        horas: "5 horas al mes",
-        texto: "«Cada mes me peleo con las facturas y no sé quién me debe.»",
-        remate: "Para negocios con hasta unas 25 facturas al mes, entre emitidas y recibidas.",
+        documentos: 25,
+        texto: "«Los papeles se me acumulan y la gestoría siempre me los pide a última hora.»",
+        remate: "Todo registrado y listo para tu gestoría cada trimestre.",
         listas: [
           {
             titulo: "Incluye",
             items: [
-              "Emisión y envío de facturas",
               "Registro de facturas de proveedores y gastos",
-              "Control de cobros y recordatorios a quien no paga",
-              "Documentación ordenada para la gestoría",
+              "Conciliación bancaria",
+              "Documentación del trimestre preparada para tu gestoría",
+              "Archivo digital ordenado",
+            ],
+          },
+        ],
+        volumen: "Hasta 25 documentos al mes · 1 cuenta bancaria · 1 visita al trimestre",
+      },
+      {
+        titulo: "Cobro",
+        desde: true,
+        precio: 340,
+        unidad: "/mes",
+        documentos: 50,
+        destacado: true,
+        etiqueta: "El más elegido",
+        texto: "«Facturo tarde y siempre hay alguien que no me ha pagado.»",
+        remate: "Tus facturas salen el mismo día y se cobran.",
+        listas: [
+          {
+            titulo: "Incluye",
+            items: [
+              "Todo lo del plan Orden",
+              "Emisión de facturas y presupuestos",
+              "Seguimiento de cobros y recordatorios automáticos",
+              "Previsión de cobros del mes",
               "Web y correo al día",
             ],
           },
         ],
+        volumen: "Hasta 50 documentos al mes · 2 cuentas bancarias · 1 visita al mes",
       },
       {
-        titulo: "Negocio",
-        precio: 350,
+        titulo: "Control",
+        desde: true,
+        precio: 640,
         unidad: "/mes",
-        horas: "10 horas al mes",
-        destacado: true,
-        etiqueta: "El más elegido",
-        texto: "«Entre proveedores, presupuestos y clientes, la oficina se me come las tardes.»",
-        remate: "Para negocios con hasta unas 60 facturas al mes o con cobros que hay que reclamar a menudo.",
+        documentos: 80,
+        texto: "«Vendo, pero no sé qué productos ni qué clientes me dejan dinero.»",
+        remate: "Sabes cuánto ganas con cada producto y con cada cliente.",
         listas: [
           {
             titulo: "Incluye",
             items: [
-              "Todo lo del Básico, con el doble de horas",
-              "Presupuestos enviados el mismo día",
-              "Proveedores, pedidos y pagos",
-              "Una automatización nueva cada mes (recordatorios, presupuestos o citas)",
-            ],
-          },
-        ],
-      },
-      {
-        titulo: "Empresa",
-        precio: 650,
-        unidad: "/mes",
-        horas: "20 horas al mes",
-        texto: "«Necesito ver los números del mes sin esperar al cierre del trimestre.»",
-        remate: "Para más volumen, o si quieres además control de costes y un informe mensual de tus números.",
-        listas: [
-          {
-            titulo: "Incluye",
-            items: [
-              "Todo lo del Negocio, con el doble de horas",
-              "Panel de rentabilidad mensual: margen, cobros y previsión de caja",
-              "Revisión mensual de 30 minutos conmigo",
+              "Todo lo del plan Cobro",
+              "Coste real por producto o trabajo (escandallo)",
+              "Panel de rentabilidad y previsión de caja",
+              "Reunión mensual de resultados conmigo",
               "Coordinación con tu gestoría antes de cada cierre",
             ],
           },
         ],
+        volumen: "Hasta 80 documentos al mes · 3 cuentas bancarias · 2 visitas al mes",
       },
-    ] as Oferta[],
-    nota: "Cifras orientativas. En la primera reunión vemos tu volumen real y te digo qué bono te encaja. Si te sobra o te falta, cambias de bono el mes siguiente.",
-    precioHora: 35,
-    notaHoras: "Horas sueltas:",
-    // Tarjeta pequeña debajo de los bonos
+    ] as Plan[],
+    nota: "Precios sin IVA. Un documento es una factura emitida o recibida, o un gasto. Si durante tres meses seguidos tu volumen supera el de tu plan, te propongo el siguiente. Sin permanencia: avisas con 30 días.",
+    gestoria: "No sustituyo a tu gestoría: le dejo el trabajo hecho y ordenado.",
+    noIncluye: {
+      titulo: "Qué no incluye ningún plan",
+      items: [
+        "Presentar impuestos y declaraciones (los presenta tu gestoría)",
+        "Contabilidad oficial, cuentas anuales y nóminas",
+        "Atención telefónica a tus clientes",
+        "Trabajos fuera del plan: 40 €/hora o presupuesto cerrado, siempre avisando antes",
+      ],
+    },
+    precioHora: 40,
+    notaHoras: "Trabajos fuera del plan:",
+    // Tarjeta pequeña debajo de los planes
     soloPanel: {
       titulo: "Solo el panel",
-      texto: "¿Solo quieres ver tus números? Panel de rentabilidad mensual y 30 minutos al mes conmigo, sin bono: 49 €/mes.",
+      texto: "¿No necesitas un plan y solo quieres ver tus números? Panel de rentabilidad mensual, sin plan: 49 €/mes.",
       enlace: { href: "/contacto?tema=administracion", label: "Pedir información" },
     },
   },
@@ -631,7 +658,7 @@ export const administracion = {
     pasos: [
       {
         titulo: "Reunión gratis",
-        texto: "En tu negocio o por videollamada: vemos qué tareas te quitan más tiempo y qué bono te encaja.",
+        texto: "En tu negocio o por videollamada: vemos qué tareas te quitan más tiempo y qué plan te encaja.",
       },
       {
         titulo: "Primer mes: ordenar y conectar",
@@ -640,7 +667,7 @@ export const administracion = {
       },
       {
         titulo: "Cada mes, cuentas claras",
-        texto: "Te envío las horas usadas, lo pendiente de cobro y, en el bono Empresa, tu panel de rentabilidad.",
+        texto: "Te envío un informe de lo que he hecho, lo pendiente de cobro y, en el plan Control, tu panel de rentabilidad.",
       },
     ] as Paso[],
   },
@@ -650,7 +677,12 @@ export const administracion = {
       {
         pregunta: "¿Hay permanencia?",
         respuesta:
-          "No. Las condiciones del bono quedan por escrito en una propuesta sencilla que firmamos antes de empezar.",
+          "No. Avisas con 30 días y lo dejamos. Las condiciones quedan por escrito en una propuesta sencilla que firmamos antes de empezar.",
+      },
+      {
+        pregunta: "¿Y si llevo meses de retraso?",
+        respuesta:
+          "Primero hacemos una puesta al día con presupuesto cerrado, aparte del plan, para que empieces con todo en orden.",
       },
       {
         pregunta: "¿Cómo te paso los documentos?",
@@ -663,7 +695,7 @@ export const administracion = {
           "Firmamos un contrato de encargo de tratamiento de datos según el RGPD y solo accedo a lo que necesito para trabajar.",
       },
       {
-        pregunta: "¿Puedo cambiar de bono?",
+        pregunta: "¿Puedo cambiar de plan?",
         respuesta: "Sí, de un mes para otro, según el trabajo que tengas.",
       },
     ] as Pregunta[],
@@ -690,17 +722,17 @@ export const consultoria = {
     antetitulo: "Proyectos con precio cerrado",
     titulo: "Entender tus números y dejarlo funcionando",
     texto:
-      "Cada proyecto tiene principio, fin y precio cerrado. Cuando termina, lo usas tú o, si prefieres que lo lleve yo cada mes, pasas a un bono de horas.",
+      "Cada proyecto tiene principio, fin y precio cerrado. Cuando termina, lo usas tú o, si prefieres que lo lleve yo cada mes, pasas a un plan mensual.",
     lista: [
       {
         antetitulo: "1 · Entender tus números",
         titulo: "Radiografía de rentabilidad",
         precio: 290,
         unidad: "pago único",
-        texto: "Facturas, pero no sabes qué clientes o trabajos te dejan dinero y cuáles te lo quitan.",
+        texto: "Facturas, pero no sabes qué productos, clientes o trabajos te dejan dinero y cuáles te lo quitan.",
         remate:
-          "Analizo de 3 a 6 meses de facturas y gastos y te explico, por escrito y en persona, dónde ganas, dónde pierdes y las 3 mejoras prioritarias.",
-        nota: "Si después haces el paso 2, partimos de aquí.",
+          "Analizo de 3 a 6 meses de facturas y gastos, calculo el coste real de lo que vendes y te explico, por escrito y en persona, dónde ganas, dónde pierdes y las 3 mejoras prioritarias.",
+        nota: "Si contratas el plan Cobro o Control en los 30 días siguientes, te descuento los 290 €.",
         enlace: { href: "/contacto?tema=consultoria", label: "Quiero mi radiografía" },
       },
       {
@@ -712,11 +744,11 @@ export const consultoria = {
         texto: "Presupuestos que salen tarde, cobros que nadie reclama y datos que se copian dos veces.",
         remate:
           "Dejo escrito cómo trabajáis y funcionando 3 automatizaciones: presupuestos, recordatorios de cobro y citas por WhatsApp. Tu equipo sale sabiendo usarlas.",
-        nota: "Después, mantenimiento desde 29 € al mes o dentro de tu bono de horas.",
+        nota: "Después, mantenimiento desde 29 € al mes o dentro de tu plan mensual.",
         enlace: { href: "/contacto?tema=consultoria", label: "Pedir propuesta" },
       },
     ] as Oferta[],
-    enlaceBonos: { href: "/administracion#bonos", label: "¿Prefieres que lo lleve yo cada mes? Ver bonos de horas" },
+    enlacePlanes: { href: "/administracion#planes", label: "¿Prefieres que lo lleve yo cada mes? Ver planes mensuales" },
     lean: {
       antetitulo: "Para talleres y plantas",
       titulo: "Lean Manufacturing en producción",
@@ -902,7 +934,7 @@ const desde = (lista: { precio: number }[]) => Math.min(...lista.map((x) => x.pr
 
 export const home = {
   seo: {
-    title: "Administrativa externa en el Anoia y Baix Llobregat | Armartech",
+    title: `Administrativa externa en el ${ZONA_TEXTO} | Armartech`,
     description:
       "Administrativa externa por horas para autónomos y pymes del Anoia y el Baix Llobregat: facturas, cobros y tecnología al día. Primera reunión gratis.",
   },
@@ -911,7 +943,7 @@ export const home = {
     titulo: "Tu oficina al día,",
     tituloDestacado: "sin ampliar plantilla.",
     texto:
-      "Para autónomos, pequeñas y medianas empresas del Anoia y el Baix Llobregat, de cualquier sector. Llevo tus facturas, cobros, presupuestos y proveedores, y me ocupo de la parte tecnológica de tu negocio. Pagas solo las horas que necesitas: sin nóminas, sin Seguridad Social y sin contrato laboral.",
+      "Para talleres, pequeños fabricantes, instaladores, autónomos y pymes del Anoia y el Baix Llobregat. Llevo tus facturas, cobros, presupuestos y proveedores, y me ocupo de la parte tecnológica de tu negocio. Pagas un plan mensual según lo que delegas: sin nóminas, sin Seguridad Social y sin contrato laboral.",
     botonPrincipal: { href: "/contacto", label: "Pide una primera reunión gratis" },
     botonSecundario: { href: "#servicios", label: "Ver servicios" },
     ventajas: ["Voy a tu negocio o trabajo en remoto", "Factura mensual, gasto deducible", "Sin permanencia"],
@@ -979,17 +1011,17 @@ export const home = {
       horas: "Horas al mes",
       horasAutomatizadas: "Con automatización",
       vacio: "Rellena tus datos y verás aquí lo que te cuesta tu oficina.",
-      bono: "Bono que encaja",
-      bonoNota: "Con las tareas repetitivas ya automatizadas",
-      aMedida: "Tu volumen pide algo a medida",
+      plan: "Plan que te encaja",
+      // {N} = documentos al mes estimados: facturas emitidas × 2 (las recibidas no se piden)
+      planNota: "Para unos {N} documentos al mes: tus facturas × 2, contando las recibidas.",
       pendiente: "Dinero sin cobrar en cada momento",
       // {X} se sustituye por lo que liberas cobrando 7 días antes (redondeado a la centena)
       semanaAntes: "Si cobras una semana antes, liberas {X}",
       boton: { href: "/contacto?tema=diagnostico&utm_source=calculadora", label: "Pide una primera reunión gratis" },
       aviso: "Estimación orientativa.",
     },
-    // Bonos con sus horas y precio, sacados de /administracion
-    bonos: administracion.bonos.lista.map((b) => ({ titulo: b.titulo, horas: parseInt(b.horas ?? "0", 10), precio: b.precio })),
+    // Planes con su tope de documentos y precio, sacados de /administracion
+    planes: administracion.planes.lista.map((p) => ({ titulo: p.titulo, documentos: p.documentos, precio: p.precio })),
   },
   servicios: {
     antetitulo: "Servicios",
@@ -999,10 +1031,10 @@ export const home = {
       {
         titulo: "Gestión administrativa y tecnológica",
         texto:
-          "Delega facturas, cobros, presupuestos y la parte digital de tu negocio, sin contratar a nadie. Cada mes, por horas.",
-        desde: desde(administracion.bonos.lista),
+          "Delega facturas, cobros, proveedores y la parte digital de tu negocio, sin contratar a nadie. Planes mensuales con lo que necesitas.",
+        desde: desde(administracion.planes.lista),
         unidad: "/mes",
-        enlace: { href: "/administracion", label: "Ver bonos de horas" },
+        enlace: { href: "/administracion#planes", label: "Ver planes" },
       },
       {
         titulo: "Rentabilidad y automatización",
@@ -1015,7 +1047,7 @@ export const home = {
       },
       {
         titulo: "Formación",
-        texto: "Para que tu equipo resuelva por su cuenta: talleres de IA y Lean en tu empresa y plan formativo anual.",
+        texto: "Para que tu equipo resuelva por su cuenta: cursos técnicos, talleres de IA y Lean en tu empresa, y plan formativo anual.",
         desde: Math.min(formacion.plan.precio, desde(formacion.talleres.lista)),
         unidad: "",
         enlace: { href: "/formacion", label: "Ver formación" },
@@ -1027,11 +1059,12 @@ export const home = {
     titulo: "¿Qué necesitas?",
     texto: "Busca la frase que más se parece a lo que te pasa y mira por dónde empezar.",
     frases: [
-      { frase: "Cada mes me peleo con las facturas y no sé quién me debe.", servicio: "Bono de horas Básico o Negocio", href: "/administracion#bonos" },
-      { frase: "Necesito ver los números del mes sin esperar al trimestre.", servicio: "Bono Empresa, con panel de rentabilidad", href: "/administracion#bonos" },
+      { frase: "Los papeles se me acumulan para la gestoría.", servicio: "Plan Orden", href: "/administracion#planes" },
+      { frase: "Cada mes me peleo con las facturas y no sé quién me debe.", servicio: "Plan Cobro", href: "/administracion#planes" },
+      { frase: "Necesito ver los números del mes sin esperar al trimestre.", servicio: "Plan Control", href: "/administracion#planes" },
       { frase: "Mi web está desactualizada y el correo es un caos.", servicio: "Gestión tecnológica", href: "/administracion#servicios" },
       { frase: "Hago lo mismo a mano cada semana.", servicio: "Automatizaciones con IA", href: "/administracion#servicios" },
-      { frase: "Facturo, pero no sé qué trabajos me dejan dinero.", servicio: "Radiografía de rentabilidad", href: "/consultoria#servicios" },
+      { frase: "Vendo mucho, pero no sé cuánto gano con cada producto.", servicio: "Radiografía de rentabilidad", href: "/consultoria#servicios" },
       { frase: "Quiero que la oficina funcione sola en un mes.", servicio: "Oficina automatizada en 30 días", href: "/consultoria#servicios" },
       { frase: "Tengo crédito de formación y no sé en qué usarlo.", servicio: "Plan formativo del equipo", href: "/formacion#plan" },
       { frase: "Quiero que mi equipo use la IA sin riesgos.", servicio: "Taller Automatiza tu pyme con IA", href: "/formacion#talleres" },
@@ -1047,7 +1080,7 @@ export const home = {
       { titulo: "Primer mes", texto: "Ordeno, conecto tus herramientas y dejo funcionando lo que más se repite." },
       {
         titulo: "Cada mes, menos trabajo para ti",
-        texto: "Te paso las horas usadas y tus números, y seguimos automatizando lo que se repite.",
+        texto: "Te paso un informe de lo que he hecho y tus números, y seguimos automatizando lo que se repite.",
       },
     ] as Paso[],
   },
@@ -1152,7 +1185,7 @@ export const contact = {
   body: "Cuéntame qué te quita tiempo y te propongo por dónde empezar. La primera reunión es gratis, en tu negocio o por videollamada. Te respondo en menos de 24 horas laborables.",
   topics: [
     "Primera reunión gratis",
-    "Bono de horas de administración",
+    "Plan mensual de administración",
     "Rentabilidad y automatización",
     "Formación técnica",
     "Talleres de IA",
@@ -1163,7 +1196,7 @@ export const contact = {
   // Un tema que no esté aquí deja el selector sin preseleccionar.
   temasPorEnlace: {
     diagnostico: "Primera reunión gratis",
-    administracion: "Bono de horas de administración",
+    administracion: "Plan mensual de administración",
     consultoria: "Rentabilidad y automatización",
     "formacion-tecnica": "Formación técnica",
     formacion: "Talleres de IA",

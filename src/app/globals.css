@@ -79,3 +79,27 @@
     linear-gradient(135deg, var(--color-primary-dark), var(--color-primary) 55%, #0b3d63);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px, 100% 100%, 100% 100%;
 }
+
+/* Tarjetas de ofertas (RejillaOfertas): desde 1024 px cada tarjeta ocupa tantas
+   filas de la rejilla como huecos tiene, y con subgrid título, precio, horas,
+   frase, «para quién» y lista empiezan a la misma altura en todas. */
+@media (min-width: 64rem) {
+  @supports (grid-template-rows: subgrid) {
+    .tarjeta-oferta {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span var(--filas);
+    }
+    .tarjeta-oferta > .hueco-vacio {
+      display: block;
+    }
+  }
+}
+
+/* Navegadores sin subgrid: tarjetas igual de altas (las estira la rejilla) y la
+   lista «Incluye» pegada abajo, con la nota y el enlace detrás. */
+@supports not (grid-template-rows: subgrid) {
+  .tarjeta-oferta .hueco-listas {
+    margin-top: auto;
+  }
+}

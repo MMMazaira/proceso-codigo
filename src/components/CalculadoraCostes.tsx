@@ -11,6 +11,8 @@ type Datos = Omit<typeof home.calculadora, "antetitulo" | "titulo" | "texto">;
 
 const SEMANAS_MES = 4.33;
 const AHORRO_AUTOMATIZACION = 0.25;
+// La calculadora no pide las facturas recibidas: se estiman iguales a las emitidas
+const DOCUMENTOS_POR_FACTURA = 2;
 
 const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
@@ -39,7 +41,9 @@ export default function CalculadoraCostes({ datos }: { datos: Datos }) {
   const horas = ((presupuestos * minPresupuesto) / 60) * SEMANAS_MES + (facturas * minFactura) / 60 + horasCobro * SEMANAS_MES;
   const coste = horas * valorHora;
   const horasAuto = Math.max(1, horas * AHORRO_AUTOMATIZACION);
-  const bono = datos.bonos.find((b) => horasAuto <= b.horas);
+  // Plan por volumen de documentos: el primero cuyo tope lo cubre; si pasa de todos, el último
+  const documentos = Math.round(facturas * DOCUMENTOS_POR_FACTURA);
+  const plan = datos.planes.find((p) => documentos <= p.documentos) ?? datos.planes[datos.planes.length - 1];
   const cobroDiario = (facturas * importe) / 30;
   const pendiente = cobroDiario * dias;
   const semanaAntes = Math.round((cobroDiario * 7) / 100) * 100;
@@ -104,11 +108,13 @@ export default function CalculadoraCostes({ datos }: { datos: Datos }) {
             <dl className="flex flex-col divide-y divide-primary-soft border-y border-primary-soft">
               <Fila label={r.horas} valor={`${num.format(horas)} h`} />
               <Fila label={r.horasAutomatizadas} valor={`${num.format(horasAuto)} h`} />
-              <Fila
-                label={r.bono}
-                valor={bono ? `${bono.titulo} · ${bono.horas} h · ${eur.format(bono.precio)}/mes` : r.aMedida}
-                nota={r.bonoNota}
-              />
+              {documentos > 0 && (
+                <Fila
+                  label={r.plan}
+                  valor={`${plan.titulo} · desde ${eur.format(plan.precio)}/mes`}
+                  nota={r.planNota.replace("{N}", num.format(documentos))}
+                />
+              )}
               {pendiente >= 1 && (
                 <Fila
                   label={r.pendiente}

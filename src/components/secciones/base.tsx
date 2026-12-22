@@ -203,16 +203,20 @@ export const euros = (n: number) => formato.format(n);
 export function Precio({
   precio,
   unidad,
+  desde = false,
   claro = false,
   className = "text-[2rem]",
 }: {
   precio: number;
   unidad?: string;
+  // «desde» pequeño delante del importe
+  desde?: boolean;
   claro?: boolean;
   className?: string;
 }) {
   return (
     <p className={`font-display font-bold leading-tight ${claro ? "text-bg" : "text-primary"} ${className}`}>
+      {desde && <span className={`text-[0.95rem] font-medium ${claro ? "text-haze" : "text-grey"}`}>desde </span>}
       {euros(precio)}
       {unidad && <span className={`text-[0.95rem] font-medium ${claro ? "text-haze" : "text-grey"}`}> {unidad}</span>}
     </p>

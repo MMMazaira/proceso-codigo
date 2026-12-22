@@ -21,7 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Automatizaciones con IA para pymes en el Anoia | ${site.name}`,
+    default: `${site.tagline} | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name,
     description: site.description,
-    images: [{ url: site.ogImage, width: 1200, height: 630, alt: "Armartech: automatizaciones con IA para pymes" }],
+    // La imagen sale de src/app/opengraph-image.tsx (Next la añade sola)
   },
   twitter: { card: "summary_large_image" },
 };
