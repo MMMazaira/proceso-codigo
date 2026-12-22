@@ -182,7 +182,7 @@ function TarjetaOferta({
         const c = contenido(h);
         // Hueco vacío: con subgrid ocupa su fila (sin contenido) para que las
         // filas cuadren; sin subgrid se oculta para no sumar espacio (globals.css)
-        if (!c) return <div key={h} aria-hidden="true" className="hueco-vacio hidden" />;
+        if (!c) return <div key={h} aria-hidden="true" className="hueco-vacio hidden lg:block" />;
         return (
           <div key={h} className={`hueco-${h} min-w-0`}>
             {c}
